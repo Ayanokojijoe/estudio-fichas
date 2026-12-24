@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oblívio RPG — Ficha</title>
+<meta name="claude:search" content="Ficha de personagem do RPG de horror Oblívio em pixel art estilo Fear & Hunger, com layout de 3 colunas inspirado no RPGPEDIA: à esquerda Persona (com retrato) e Ações & Habilidades; ao centro o corpo com desmembramento em estágios e Estresse por região; à direita Zona de Acerto, Rolagem Livre com histórico e abas de Inventário, Conhecimentos, Mazelas (Fora de Ação, Fardos, próteses) e Notas. Salva no navegador.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=VT323&family=Pixelify+Sans:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@500;700&family=UnifrakturCook:wght@700&family=Grenze+Gotisch:wght@500;700&family=MedievalSharp&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&family=Metamorphous&family=Cinzel+Decorative:wght@400;700&family=Oswald:wght@400;500;600;700&family=Special+Elite&family=Nunito:wght@400;600;800&family=Orbitron:wght@500;700;900&family=Shippori+Mincho+B1:wght@600;800&family=Caveat:wght@500;700&family=Yuji+Syuku&family=Kaisei+Decol:wght@500;700&family=Courier+Prime:wght@400;700&family=Patrick+Hand&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070604;--bone:#e3dcc6;--dim:#8f8670;--line:#4a4436;--line2:#2a2720;--panel:#0b0a08;--ink:#050403;--moth:#5aa0d6;--gore:#a01810;--gore2:#d4281c;--role:#5aa0d6}
+body[data-theme="sangue"]{--bg:#0d0505;--bone:#e8cfc4;--dim:#9c7a72;--line:#5a2e2a;--line2:#2e1715;--panel:#140707;--ink:#0a0303;--moth:#c25a4a;--gore:#8a1008;--gore2:#e8392a}
+body[data-theme="necropole"]{--bg:#060806;--bone:#d7e0c4;--dim:#7e8a6c;--line:#3c472f;--line2:#1e261a;--panel:#0a0d08;--ink:#040603;--moth:#8fb84a;--gore:#7a7010;--gore2:#b9c93a}
+body[data-theme="cinza"]{--bg:#0a0a0a;--bone:#dcdcda;--dim:#8a8a88;--line:#454545;--line2:#262626;--panel:#0d0d0d;--ink:#050505;--moth:#b8b8b8;--gore:#7a3a36;--gore2:#c05048}
+body[data-theme="enxofre"]{--bg:#0c0905;--bone:#ecdcb0;--dim:#9c8a5e;--line:#5a4826;--line2:#2e2414;--panel:#140f07;--ink:#0a0703;--moth:#d6a24a;--gore:#8a5810;--gore2:#e0a528}
+body[data-theme="carne"]{--bg:#0b0607;--bone:#ecd4d0;--dim:#9c7e7a;--line:#52363a;--line2:#2a1a1c;--panel:#120a0c;--ink:#080405;--moth:#c98a94;--gore:#8a2838;--gore2:#d44a5c}
+body[data-theme="industrial"]{--bg:#0e0f0d;--bone:#d4cdbb;--dim:#8a8778;--line:#4c4b40;--line2:#2a2a22;--panel:#1c1d18;--ink:#141511;--moth:#cbb67a;--gore:#5e3b2a;--gore2:#8a5a3e;--role:#cbb67a;--acc:#cbb67a}
+body[data-theme="industrial"]{font-family:'EB Garamond',Georgia,serif;font-size:18px;background:linear-gradient(rgba(10,11,9,.5),rgba(6,7,6,.72)),url(bg_dunwich.jpg) center/cover,#0e0f0d;background-attachment:fixed}
+body[data-theme="industrial"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='none' stroke='%23c0a24e' stroke-width='1'%3E%3Cpath fill='%23c0a24e' stroke='none' d='M75 42 L82 68 L108 75 L82 82 L75 108 L68 82 L42 75 L68 68 Z'/%3E%3Ccircle cx='75' cy='75' r='30'/%3E%3C/g%3E%3C/svg%3E");background-size:150px}
+body[data-theme="industrial"] .card>.in{background-image:linear-gradient(180deg,#c0a24e10,transparent 45%,#00000038)}
+body[data-theme="industrial"] .grain{opacity:.16}
+body[data-theme="industrial"] label,body[data-theme="industrial"] .ml,body[data-theme="industrial"] .tbtn,body[data-theme="industrial"] .addln,body[data-theme="industrial"] .invvbtn,body[data-theme="industrial"] .zb,body[data-theme="industrial"] .pn,body[data-theme="industrial"] .rnm,body[data-theme="industrial"] .rgh,body[data-theme="industrial"] .attr .nm,body[data-theme="industrial"] .asp .nm,body[data-theme="industrial"] .conhead .nm,body[data-theme="industrial"] .eqn,body[data-theme="industrial"] .dlb{font-family:'Grenze Gotisch',serif!important;letter-spacing:.3px}
+body[data-theme="industrial"] input,body[data-theme="industrial"] select,body[data-theme="industrial"] textarea{font-family:'EB Garamond',Georgia,serif}
+body[data-theme="industrial"] .gtitle,body[data-theme="industrial"] h2{font-family:'UnifrakturCook','Jacquard 24',serif!important}
+body[data-theme="industrial"] .tabs button{font-family:'Grenze Gotisch',serif!important;font-weight:700;font-size:19px}
+body[data-theme="industrial"] .sub,body[data-theme="industrial"] .eqgrp{font-family:'Cinzel',serif!important;letter-spacing:.5px}
+body[data-theme="industrial"] .gtitle{font-size:62px;text-shadow:2px 2px 0 #000;color:#e6dcc0;line-height:.85}
+body[data-theme="industrial"] h2{font-size:32px;color:#e6dcc0}
+body[data-theme="industrial"] .vv,body[data-theme="industrial"] .vv2,body[data-theme="industrial"] .attr input,body[data-theme="industrial"] .asp .vl,body[data-theme="industrial"] .asp .aspin,body[data-theme="industrial"] .dcur,body[data-theme="industrial"] .invdm,body[data-theme="industrial"] .invdur .dcur,body[data-theme="industrial"] .gqt,body[data-theme="industrial"] #limite,body[data-theme="industrial"] .badge{font-family:'Cinzel',serif!important;font-weight:700}
+body[data-theme="medieval"]{--bg:#060810;--bone:#c2c6d0;--dim:#6b7384;--line:#39404f;--line2:#171b24;--panel:#0f131c;--ink:#080a11;--moth:#7d9ec0;--gore:#7c1c12;--gore2:#b0442a;--role:#7d9ec0}
+body[data-theme="medieval"]{font-family:'IM Fell English',Georgia,serif;font-size:19px;background:linear-gradient(rgba(10,16,30,.32),rgba(4,7,14,.58)),url(bg_medieval_b.jpg) center top/cover,#060810;background-attachment:fixed}
+body[data-theme="medieval"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='52'%3E%3Cg stroke='%236b7076' stroke-width='1' fill='none'%3E%3Cpath d='M0 0h88M0 26h88M0 52h88M0 0v26M44 0v26M22 26v26M66 26v26'/%3E%3C/g%3E%3C/svg%3E");background-size:88px 52px}
+body[data-theme="medieval"]::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;box-shadow:inset 0 0 220px 80px #000}
+body[data-theme="medieval"] .card{border-color:#585243;box-shadow:inset 0 0 0 2px #000,inset 0 0 70px rgba(0,0,0,.92)}
+body[data-theme="medieval"] .card>.in{background-image:linear-gradient(180deg,#8196a010,transparent 40%,#00000050)}
+body[data-theme="medieval"] .grain{opacity:.22}
+body[data-theme="medieval"] input,body[data-theme="medieval"] select,body[data-theme="medieval"] textarea{font-family:'IM Fell English',Georgia,serif}
+body[data-theme="medieval"] .gtitle,body[data-theme="medieval"] h2{font-family:'UnifrakturMaguntia','UnifrakturCook',serif!important;color:#e6d4b4;text-shadow:0 0 16px rgba(125,158,192,.45),2px 2px 0 #000}
+body[data-theme="medieval"] .gtitle{font-size:66px;line-height:.82}
+body[data-theme="medieval"] h2{font-size:34px}
+body[data-theme="medieval"] .tabs button,body[data-theme="medieval"] .sub,body[data-theme="medieval"] .eqgrp,body[data-theme="medieval"] label,body[data-theme="medieval"] .ml,body[data-theme="medieval"] .tbtn,body[data-theme="medieval"] .addln,body[data-theme="medieval"] .invvbtn,body[data-theme="medieval"] .zb,body[data-theme="medieval"] .pn,body[data-theme="medieval"] .rnm,body[data-theme="medieval"] .rgh,body[data-theme="medieval"] .attr .nm,body[data-theme="medieval"] .asp .nm,body[data-theme="medieval"] .conhead .nm,body[data-theme="medieval"] .eqn,body[data-theme="medieval"] .dlb{font-family:'Grenze Gotisch',serif!important;font-weight:700;letter-spacing:.3px}
+body[data-theme="medieval"] .tabs button{font-size:20px}
+body[data-theme="medieval"] .vv,body[data-theme="medieval"] .vv2,body[data-theme="medieval"] .attr input,body[data-theme="medieval"] .asp .vl,body[data-theme="medieval"] .asp .aspin,body[data-theme="medieval"] .dcur,body[data-theme="medieval"] .invdm,body[data-theme="medieval"] .invdur .dcur,body[data-theme="medieval"] .gqt,body[data-theme="medieval"] #limite,body[data-theme="medieval"] .badge{font-family:'Cinzel',serif!important;font-weight:700}
+body[data-theme="estrada"]{--acc:#79b85c;--moth:#79b85c;--role:#79b85c;--ink:#070b07;--panel:#0d100d;--line:#304924;--line2:#152110;--bone:#e0dfc9;--dim:#8b8f6c;color:var(--bone);font-family:'EB Garamond',Georgia,serif;background:linear-gradient(rgba(4,6,4,0.34),rgba(2,4,2,0.6)),url(bg_estrada2.jpg) center top/cover,#070b07;background-attachment:fixed}
+body[data-theme="estrada"] .gtitle,body[data-theme="estrada"] h2{font-family:'Metamorphous',Georgia,serif!important;color:var(--bone)}
+body[data-theme="estrada"] .attr input,body[data-theme="estrada"] .asp .vl,body[data-theme="estrada"] .asp .aspin,body[data-theme="estrada"] #limite{color:var(--acc)}
+body[data-theme="grimorio"]{--acc:#d4af37;--moth:#d4af37;--role:#d4af37;--ink:#04050b;--panel:#0b0c10;--line:#544616;--line2:#261f09;--bone:#e6dec7;--dim:#9b8d65;color:var(--bone);font-family:'EB Garamond',Georgia,serif;background:linear-gradient(rgba(2,3,6,0.3),rgba(1,2,4,0.56)),url(bg_grimorio2.jpg) center top/cover,#04050b;background-attachment:fixed}
+body[data-theme="grimorio"] .gtitle,body[data-theme="grimorio"] h2{font-family:'Cinzel',Georgia,serif!important;color:var(--bone)}
+body[data-theme="grimorio"] .attr input,body[data-theme="grimorio"] .asp .vl,body[data-theme="grimorio"] .asp .aspin,body[data-theme="grimorio"] #limite{color:var(--acc)}
+body[data-theme="diario"]{--acc:#2f6fd6;--moth:#2f6fd6;--role:#2f6fd6;--bone:#2a2318;--dim:#6f6450;--ink:#e0d6ba;--panel:#d8cdad;--line:#b3a480;--line2:#c8bd9b;color:var(--bone);font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:18px;background:linear-gradient(rgba(227,217,189,.46),rgba(205,193,160,.56)),url(bg_diario.jpg) center/cover,#ddd2b4;background-attachment:fixed}
+body[data-theme="diario"] .con{position:relative;background:#fdf1a0!important;border:none!important;border-radius:2px;box-shadow:2px 3px 7px #0003;transform:rotate(-1.2deg)}
+body[data-theme="diario"] .con:nth-child(4n+1){background:#bfe3f5!important;transform:rotate(1deg)}
+body[data-theme="diario"] .con:nth-child(4n+2){background:#f9c0d6!important;transform:rotate(-.6deg)}
+body[data-theme="diario"] .con:nth-child(4n+3){background:#c6ecbe!important;transform:rotate(1.3deg)}
+body[data-theme="diario"] .con .nm,body[data-theme="diario"] .con .condesc,body[data-theme="diario"] .con .b2{color:#241e12!important}
+body[data-theme="diario"] .con::before{content:"";position:absolute;top:-7px;left:38%;width:46px;height:15px;background:repeating-linear-gradient(90deg,#e6c86e88 0 6px,#d9b45088 6px 12px);transform:rotate(-5deg);z-index:2}
+body[data-theme="diario"] .bodywrap{filter:grayscale(1) contrast(1.35) brightness(1.12) sepia(.25)}
+body[data-theme="diario"] .gtitle,body[data-theme="diario"] h2{font-family:'Caveat',cursive!important;color:#243a66;text-shadow:none;font-weight:700}
+body[data-theme="diario"] .sub,body[data-theme="diario"] .eqgrp{font-family:'Caveat',cursive!important;color:#2f6fd6!important;background:#dfe6c7!important;letter-spacing:0}
+body[data-theme="diario"] label,body[data-theme="diario"] .ml,body[data-theme="diario"] .rnm,body[data-theme="diario"] .pn,body[data-theme="diario"] .dlb,body[data-theme="diario"] .gtitle,body[data-theme="diario"] h2{font-family:'Caveat',cursive!important}
+/* readable dark text for light themes */
+body[data-theme="diario"] .hint,body[data-theme="dossie"] .hint,body[data-theme="diario"] .pdetbody,body[data-theme="dossie"] .pdetbody,body[data-theme="diario"] .phdesc,body[data-theme="dossie"] .phdesc,body[data-theme="diario"] .condesc,body[data-theme="dossie"] .condesc,body[data-theme="diario"] .eqn,body[data-theme="dossie"] .eqn,body[data-theme="diario"] .eqst,body[data-theme="dossie"] .eqst,body[data-theme="diario"] .eqef,body[data-theme="dossie"] .eqef,body[data-theme="diario"] .phab,body[data-theme="dossie"] .phab,body[data-theme="diario"] #habinicial div,body[data-theme="dossie"] #habinicial div,body[data-theme="diario"] .opt,body[data-theme="dossie"] .opt{color:var(--bone)!important}
+/* light themes: dark fixed-bg boxes -> theme-aware */
+body[data-theme="diario"] .prole.sel,body[data-theme="dossie"] .prole.sel,body[data-theme="diario"] .zona .zb.on,body[data-theme="dossie"] .zona .zb.on,body[data-theme="diario"] .invvbtn.on,body[data-theme="dossie"] .invvbtn.on{background:rgba(120,88,36,.18)!important;color:var(--bone)!important}
+body[data-theme="diario"] .rg,body[data-theme="dossie"] .rg,body[data-theme="diario"] .rg.core,body[data-theme="dossie"] .rg.core{background:rgba(252,247,233,.74)!important}
+body[data-theme="diario"] .prole .pd,body[data-theme="dossie"] .prole .pd,body[data-theme="diario"] .prole .pn,body[data-theme="dossie"] .prole .pn{color:var(--bone)!important}
+body[data-theme="diario"] .vv,body[data-theme="dossie"] .vv,body[data-theme="diario"] .cur,body[data-theme="dossie"] .cur,body[data-theme="diario"] .rnm,body[data-theme="dossie"] .rnm{color:var(--bone)!important}
+body[data-theme="dossie"]{--acc:#a8271a;--moth:#a8271a;--role:#a8271a;--bone:#20170d;--dim:#55442c;--ink:#dcc9a2;--panel:#d6c398;--line:#9a854f;--line2:#b6a274;color:var(--bone);font-family:'Special Elite',monospace;background:linear-gradient(rgba(30,22,12,.30),rgba(20,14,7,.45)),url(bg_dossie.jpg) center/cover,#9c8456;background-attachment:fixed}
+body[data-theme="dossie"] .portrait{border:6px solid #f2ecda;box-shadow:2px 4px 9px #0006;transform:rotate(-2.5deg);filter:sepia(.35) contrast(1.05)}
+body[data-theme="dossie"] .portwrap::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%) rotate(10deg);width:22px;height:7px;background:linear-gradient(#c8c8c8,#6a6a6a);border:1px solid #444;z-index:6}
+body[data-theme="dossie"] .portwrap::after{content:"ARQUIVO 05-77";position:absolute;bottom:-14px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:1px;color:#7a1810;opacity:.8}
+/* ===== Farol de Arkham (glassmorphism Y2K + horror cósmico) ===== */
+body[data-theme="arkham"]{--acc:#5cf08a;--moth:#5cf08a;--role:#5cf08a;--ink:#0a160f;--panel:#0c1a12;--line:#2f7a4e;--line2:#143021;--bone:#d7f1de;--dim:#6fa888;color:var(--bone);font-family:'Orbitron',system-ui,sans-serif;background:linear-gradient(rgba(4,14,9,.5),rgba(2,8,5,.72)),url(bg_arkham.jpg) center/cover,#04100a;background-attachment:fixed}
+body[data-theme="arkham"] .card{background:rgba(9,26,17,.5)!important;border:1px solid #5cf08a55;border-radius:9px;box-shadow:0 0 0 1px #0007,0 0 20px #5cf08a22,inset 0 0 34px #00160b66;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+body[data-theme="arkham"] .card>.in{background-image:none}
+body[data-theme="arkham"] .grain{opacity:.04}
+body[data-theme="arkham"] .gtitle,body[data-theme="arkham"] h2,body[data-theme="arkham"] .tabs button,body[data-theme="arkham"] .sub{font-family:'Orbitron',system-ui,sans-serif!important;letter-spacing:2px}
+body[data-theme="arkham"] .gtitle,body[data-theme="arkham"] h2{color:#9df7ba;text-shadow:0 0 10px #5cf08a88,0 0 24px #5cf08a44}
+body[data-theme="arkham"] .gtitle{font-size:46px}
+body[data-theme="arkham"] .gtitle::after{content:"LAT 42.6056°N · LON 70.6274°W · ERR_SANITY_LOW";display:block;font-family:'Courier Prime',monospace;font-size:10px;color:#5cf08a99;letter-spacing:1px;margin-top:4px;text-shadow:none}
+body[data-theme="arkham"] h2{position:relative}
+body[data-theme="arkham"] h2::after{content:"_ □ ✕";position:absolute;right:2px;top:2px;font-family:'Courier Prime',monospace;font-size:11px;color:#5cf08aaa;letter-spacing:3px;text-shadow:none}
+body[data-theme="arkham"] input,body[data-theme="arkham"] select,body[data-theme="arkham"] textarea{background:rgba(0,0,0,.3);border-color:#2f7a4e}
+body[data-theme="arkham"] .attr input,body[data-theme="arkham"] .asp .vl,body[data-theme="arkham"] .asp .aspin,body[data-theme="arkham"] #limite{color:var(--acc);text-shadow:0 0 6px #5cf08a88}
+body[data-theme="arkham"] .stage::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#5cf08a12 0 2px,transparent 2px 5px);pointer-events:none;z-index:4;mix-blend-mode:screen}
+body[data-theme="arkham"] .bodywrap{filter:grayscale(1) brightness(1.2) sepia(1) hue-rotate(78deg) saturate(2.8) contrast(1.15) drop-shadow(0 0 6px #5cf08a66)}
+body[data-theme="arkham"] .rg{background:rgba(6,20,12,.72)!important;border-color:#2f7a4e}
+body[data-theme="arkham"] .portrait{border:2px solid #5cf08a;box-shadow:0 0 0 1px #000,0 0 16px #5cf08aaa,inset 0 0 12px #00160b}
+/* ===== Parallax: glitch leve no corpo ===== */
+body[data-theme="parallax"] .bodywrap{animation:bglx 3.4s infinite}
+@keyframes bglx{0%,87%,100%{filter:drop-shadow(2px 0 #ff2d6b55) drop-shadow(-2px 0 #2de0ff55)}89%{filter:drop-shadow(-6px 0 #ff2d6baa) drop-shadow(6px 0 #2de0ffaa) contrast(1.3)}92%{filter:drop-shadow(5px 0 #ff2d6b99) drop-shadow(-5px 0 #2de0ff99) saturate(1.4)}95%{filter:drop-shadow(2px 0 #ff2d6b55) drop-shadow(-2px 0 #2de0ff55)}}
+body[data-theme="parallax"] .stage::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff0a 0 2px,transparent 2px 4px);pointer-events:none;z-index:4}
+/* ===== Vetor: scanner + CRT antigo ===== */
+body[data-theme="vetor"] .bodywrap{filter:grayscale(1) brightness(1.2) sepia(1) hue-rotate(74deg) saturate(3) contrast(1.15) drop-shadow(0 0 6px #39c56f88)}
+body[data-theme="vetor"] .stage::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#39c56f14 0 2px,transparent 2px 5px);pointer-events:none;z-index:4;mix-blend-mode:screen}
+body[data-theme="vetor"]::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:55;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 4px),radial-gradient(130% 120% at 50% 50%,transparent 55%,rgba(0,0,0,.5) 100%)}
+body[data-theme="vetor"] .gtitle,body[data-theme="vetor"] h2{text-shadow:0 0 8px #39c56f99,0 0 18px #39c56f55}
+/* ===== Catáclise: mais colorido ===== */
+body[data-theme="cataclise"] .gtitle,body[data-theme="cataclise"] h2{background:linear-gradient(90deg,#ff4fd1,#9b5cff,#4bd1ff,#6fe66f,#ffd84b,#ff4f8b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 0 8px #ff4fd166)}
+body[data-theme="cataclise"] .card{border:2px solid transparent;border-image:linear-gradient(135deg,#ff4fd1,#9b5cff,#4bd1ff,#6fe66f,#ffd84b,#ff4f8b) 1}
+body[data-theme="cataclise"] .rule{background:linear-gradient(90deg,#ff4fd1,#4bd1ff,#ffd84b)}
+body[data-theme="cataclise"]{background:linear-gradient(rgba(20,8,20,.28),rgba(10,4,12,.42)),url(bg_cataclise.jpg) center/cover,#2a0f28!important;background-attachment:fixed!important}
+/* ===== Sakura ===== */
+body[data-theme="sakura"]{--acc:#e8a5b8;--moth:#e8a5b8;--role:#e8a5b8;--ink:#2b161d;--panel:#2b161d;--line:#9e2a47;--line2:#3a1a24;--bone:#f3dbe4;--dim:#b58a9a;--gore:#7a1f36;--gore2:#9e2a47;color:var(--bone);font-family:'Shippori Mincho B1',serif;background:linear-gradient(rgba(26,14,18,.48),rgba(18,8,12,.66)),url(bg_sakura.jpg) center/cover,#1a0e12;background-attachment:fixed}
+body[data-theme="sakura"] .card{background:rgba(43,22,29,.85)!important;border-color:#9e2a47}
+body[data-theme="sakura"] .gtitle,body[data-theme="sakura"] h2,body[data-theme="sakura"] .sub,body[data-theme="sakura"] .tabs button{font-family:'Yuji Syuku','Shippori Mincho B1',serif!important}
+body[data-theme="sakura"] .gtitle,body[data-theme="sakura"] h2{color:#f2cdd8;text-shadow:0 0 14px #e8a5b866,2px 2px 0 #3a0f1a}
+body[data-theme="sakura"] .attr input,body[data-theme="sakura"] .asp .vl,body[data-theme="sakura"] .asp .aspin,body[data-theme="sakura"] #limite{color:var(--acc)}
+body[data-theme="sakura"] .portrait{border:none;box-shadow:none}
+body[data-theme="sakura"] #themeemblem{display:none!important}
+body[data-theme="sakura"] .portwrap::before{content:"";position:absolute;top:50%;left:50%;width:132px;height:131px;transform:translate(-50%,-50%);background:url(fr_sakura_px.png) center/contain no-repeat;image-rendering:pixelated;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 4px #000)}
+body[data-theme="sakura"] .bodywrap{filter:saturate(1.1) drop-shadow(0 0 10px #e8a5b855)}
+/* ===== Pirata ===== */
+body[data-theme="pirata"]{--acc:#c89a52;--moth:#c89a52;--role:#c89a52;--ink:#0e1824;--panel:#101c2a;--line:#9c7a44;--line2:#16222f;--bone:#dfd3bc;--dim:#8a93a0;--gore:#6e2016;--gore2:#b5452a;color:var(--bone);font-family:'IM Fell English',Georgia,serif;background:linear-gradient(rgba(6,14,24,.56),rgba(3,8,16,.74)),url(bg_pirata.jpg) center/cover,#0a1420;background-attachment:fixed}
+body[data-theme="pirata"] .card{background:rgba(14,26,40,.84)!important;border:2px solid #9c7a44;box-shadow:0 0 0 1px #000,inset 0 0 26px #0009}
+body[data-theme="pirata"] .gtitle,body[data-theme="pirata"] h2{font-family:'Pirata One',serif!important;color:#e8dcc0;text-shadow:0 2px 0 #000,0 0 12px #9c7a4455;letter-spacing:1px}
+body[data-theme="pirata"] .tabs button,body[data-theme="pirata"] .sub{font-family:'Pirata One',serif!important;letter-spacing:.5px}
+body[data-theme="pirata"] .attr input,body[data-theme="pirata"] .asp .vl,body[data-theme="pirata"] .asp .aspin,body[data-theme="pirata"] #limite{color:var(--acc)}
+body[data-theme="pirata"] .portrait{border:5px double #9c7a44;box-shadow:0 0 0 2px #0a0d0f,inset 0 0 10px #000}
+body[data-theme="pirata"] .stage::before{content:"";position:absolute;left:-16px;bottom:-8px;width:120px;height:440px;background:url(fr_tentacle.png) left bottom/contain no-repeat;z-index:2;pointer-events:none;opacity:.92;filter:drop-shadow(0 0 6px #000)}
+body[data-theme="pirata"] .stage::after{content:"";position:absolute;right:-16px;bottom:-8px;width:120px;height:440px;background:url(fr_tentacle.png) right bottom/contain no-repeat;transform:scaleX(-1);z-index:2;pointer-events:none;opacity:.92;filter:drop-shadow(0 0 6px #000)}
+/* ===== auras/efeitos no corpo por tema ===== */
+body[data-theme="hemogeia"] .bodywrap{filter:drop-shadow(0 0 14px #e2070fcc) drop-shadow(0 0 30px #8a1010aa) saturate(1.25)}
+body[data-theme="entropia"] .bodywrap{filter:drop-shadow(0 0 16px #9e5bd6dd) drop-shadow(0 0 32px #6a2a9aaa) saturate(1.1)}
+body[data-theme="talasso"] .bodywrap{filter:grayscale(.35) sepia(.55) hue-rotate(165deg) saturate(2.1) brightness(1.02) drop-shadow(0 0 18px #24b8e0bb)}
+body[data-theme="abscondito"] .bodywrap{filter:grayscale(.5) sepia(1) hue-rotate(2deg) saturate(2.3) brightness(1.12) drop-shadow(0 0 18px #f1c232bb)}
+body[data-theme="cataclise"] .bodywrap{animation:catbody 6s linear infinite}
+@keyframes catbody{0%{filter:saturate(1.15) drop-shadow(0 0 13px #ff4fd1aa)}33%{filter:saturate(1.15) drop-shadow(0 0 13px #4bd1ffaa)}66%{filter:saturate(1.15) drop-shadow(0 0 13px #6fe66faa)}100%{filter:saturate(1.15) drop-shadow(0 0 13px #ff4fd1aa)}}
+body[data-theme="vetor"] .bodywrap{filter:grayscale(1) brightness(1.25) sepia(1) hue-rotate(74deg) saturate(3.4) contrast(1.2) drop-shadow(0 0 10px #39c56fcc)}
+/* Dossiê: corpo como foto de autópsia */
+body[data-theme="dossie"] .bodywrap{filter:grayscale(1) contrast(1.22) brightness(1.06)!important}
+body[data-theme="dossie"] .stage::before{content:"AUTÓPSIA · ARQUIVO 05-77";position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:4;font:10px 'Courier Prime',monospace;color:#7a1810;letter-spacing:1px;background:#e8dcc0dd;padding:1px 7px;border:1px solid #9a854f}
+/* Diário: corpo como foto colada */
+body[data-theme="diario"] .bodywrap{filter:sepia(.45) contrast(1.05) brightness(1.08) saturate(.85)!important}
+body[data-theme="diario"] .stage::before{content:"";position:absolute;top:-3px;left:40%;width:62px;height:18px;background:repeating-linear-gradient(90deg,#9fd0e0bb 0 8px,#7fb8c8bb 8px 16px);transform:rotate(-5deg);z-index:4}
+body[data-theme="dossie"] *{font-family:'Courier Prime',monospace!important}
+body[data-theme="dossie"] .gtitle,body[data-theme="dossie"] h2,body[data-theme="dossie"] .sub{font-family:'Special Elite',monospace!important}
+body[data-theme="dossie"] .gtitle,body[data-theme="dossie"] h2{color:#7a1810;text-shadow:none}
+body[data-theme="dossie"] .sub,body[data-theme="dossie"] .eqgrp{background:#c3ad7e!important;color:#7a1810!important}
+/* fix hardcoded light text on light themes */
+body[data-theme="diario"] .vv,body[data-theme="dossie"] .vv,body[data-theme="diario"] .vv2,body[data-theme="dossie"] .vv2,body[data-theme="diario"] .dcur,body[data-theme="dossie"] .dcur,body[data-theme="diario"] .gname,body[data-theme="dossie"] .gname,body[data-theme="diario"] input,body[data-theme="dossie"] input,body[data-theme="diario"] select,body[data-theme="dossie"] select,body[data-theme="diario"] textarea,body[data-theme="dossie"] textarea,body[data-theme="diario"] .cur,body[data-theme="dossie"] .cur,body[data-theme="diario"] .eqn,body[data-theme="dossie"] .eqn,body[data-theme="diario"] .eqst,body[data-theme="dossie"] .eqst,body[data-theme="diario"] .eqef,body[data-theme="dossie"] .eqef,body[data-theme="diario"] .opt,body[data-theme="dossie"] .opt,body[data-theme="diario"] .invn,body[data-theme="dossie"] .invn,body[data-theme="diario"] .invef,body[data-theme="dossie"] .invef{color:var(--bone)!important}
+body[data-theme="diario"] #habinicial,body[data-theme="dossie"] #habinicial{color:var(--bone)!important}
+body[data-theme="diario"] .asp .vl,body[data-theme="dossie"] .asp .vl,body[data-theme="diario"] .attr input,body[data-theme="dossie"] .attr input{color:var(--acc)!important}
+body[data-theme="diario"] .bodywrap::after,body[data-theme="dossie"] .bodywrap::after{content:"";position:absolute;inset:-8% -14%;background:radial-gradient(closest-side,rgba(20,15,8,.5),transparent 72%);z-index:-1}
+
+body[data-theme="hemogeia"]{--acc:#e2070f;--moth:#e2070f;--role:#e2070f;--ink:#080101;--panel:#130203;--line:#5a0206;--line2:#280102;--bone:#e7d2c4;--dim:#9d6f5e;color:var(--bone);font-family:'EB Garamond',Georgia,serif;background:linear-gradient(rgba(4,0,0,0.3),rgba(3,0,0,0.58)),url(bg_hemogeia.jpg) center/cover,#080101;background-attachment:fixed}
+body[data-theme="hemogeia"] .gtitle,body[data-theme="hemogeia"] h2{font-family:'Cinzel',Georgia,serif!important;color:var(--bone)}
+body[data-theme="hemogeia"] .attr input,body[data-theme="hemogeia"] .asp .vl,body[data-theme="hemogeia"] .asp .aspin,body[data-theme="hemogeia"] #limite{color:var(--acc)}
+body[data-theme="talasso"]{--acc:#28c4ec;--moth:#28c4ec;--role:#28c4ec;--ink:#051017;--panel:#071e2a;--line:#104e5e;--line2:#07232a;--bone:#dadfd3;--dim:#7c9186;color:var(--bone);font-family:'EB Garamond',Georgia,serif;background:linear-gradient(rgba(3,9,13,0.34),rgba(2,6,9,0.6)),url(bg_talasso2.jpg) center/cover,#051017;background-attachment:fixed}
+body[data-theme="talasso"] .gtitle,body[data-theme="talasso"] h2{font-family:'Nunito',system-ui,sans-serif!important;color:var(--bone)}
+body[data-theme="talasso"] .attr input,body[data-theme="talasso"] .asp .vl,body[data-theme="talasso"] .asp .aspin,body[data-theme="talasso"] #limite{color:var(--acc)}
+body[data-theme="entropia"]{--acc:#9e5bd6;--moth:#9e5bd6;--role:#9e5bd6;--ink:#050309;--panel:#0c0616;--line:#3f2455;--line2:#1c1026;--bone:#e2d8d2;--dim:#917e82;color:var(--bone);font-family:'EB Garamond',Georgia,serif;background:linear-gradient(rgba(3,1,5,0.3),rgba(2,1,3,0.58)),url(bg_entropia.jpg) center/cover,#050309;background-attachment:fixed}
+body[data-theme="entropia"] .gtitle,body[data-theme="entropia"] h2{font-family:'Orbitron',system-ui,sans-serif!important;color:var(--bone)}
+body[data-theme="entropia"] .attr input,body[data-theme="entropia"] .asp .vl,body[data-theme="entropia"] .asp .aspin,body[data-theme="entropia"] #limite{color:var(--acc)}
+body[data-theme="abscondito"]{--acc:#f1c232;--moth:#f1c232;--role:#f1c232;--ink:#080603;--panel:#100c05;--line:#604d14;--line2:#2b2209;--bone:#e8dfc6;--dim:#a09064;color:var(--bone);font-family:'EB Garamond',Georgia,serif;background:linear-gradient(rgba(4,3,1,0.36),rgba(3,2,1,0.62)),url(bg_abscondito.jpg) center/cover,#080603;background-attachment:fixed}
+body[data-theme="abscondito"] .gtitle,body[data-theme="abscondito"] h2{font-family:'Cinzel Decorative',Georgia,serif!important;color:var(--bone)}
+body[data-theme="abscondito"] .attr input,body[data-theme="abscondito"] .asp .vl,body[data-theme="abscondito"] .asp .aspin,body[data-theme="abscondito"] #limite{color:var(--acc)}
+body[data-theme="cataclise"]{--acc:#ff4fd1;--moth:#ff4fd1;--role:#ff4fd1;--ink:#060309;--panel:#0d0613;--line:#661f53;--line2:#2d0e25;--bone:#e9d7d1;--dim:#a37c81;color:var(--bone);font-family:'EB Garamond',Georgia,serif;background:linear-gradient(rgba(3,1,5,0.3),rgba(2,1,3,0.52)),url(bg_cataclise.jpg) center/cover,#060309;background-attachment:fixed}
+body[data-theme="cataclise"] .gtitle,body[data-theme="cataclise"] h2{font-family:'Cinzel Decorative',Georgia,serif!important;color:var(--bone)}
+body[data-theme="cataclise"] .attr input,body[data-theme="cataclise"] .asp .vl,body[data-theme="cataclise"] .asp .aspin,body[data-theme="cataclise"] #limite{color:var(--acc)}
+body[data-theme="vetor"]{--acc:#39c56f;--moth:#39c56f;--role:#39c56f;--ink:#020705;--panel:#040d09;--line:#164e2c;--line2:#0a2313;--bone:#dbdfcb;--dim:#7f916f;color:var(--bone);font-family:'EB Garamond',Georgia,serif;background:linear-gradient(rgba(1,4,3,0.32),rgba(0,2,2,0.6)),url(bg_vetor.jpg) center/cover,#020705;background-attachment:fixed}
+body[data-theme="vetor"] .gtitle,body[data-theme="vetor"] h2{font-family:'Orbitron',system-ui,sans-serif!important;color:var(--bone)}
+body[data-theme="vetor"] .attr input,body[data-theme="vetor"] .asp .vl,body[data-theme="vetor"] .asp .aspin,body[data-theme="vetor"] #limite{color:var(--acc)}
+body[data-theme="parallax"]{--acc:#9fd14f;--moth:#9fd14f;--role:#9fd14f;--ink:#060803;--panel:#0d1006;--line:#3f531f;--line2:#1c250e;--bone:#e2e0c8;--dim:#91936a;color:var(--bone);font-family:'EB Garamond',Georgia,serif;background:linear-gradient(rgba(3,4,1,0.3),rgba(2,3,1,0.56)),url(bg_parallax2.jpg) center/cover,#060803;background-attachment:fixed}
+body[data-theme="parallax"] .gtitle,body[data-theme="parallax"] h2{font-family:'Oswald','Arial Narrow',sans-serif!important;color:var(--bone)}
+body[data-theme="parallax"] .attr input,body[data-theme="parallax"] .asp .vl,body[data-theme="parallax"] .asp .aspin,body[data-theme="parallax"] #limite{color:var(--acc)}
+body[data-theme="parallax"] .gtitle,body[data-theme="parallax"] h2{text-shadow:2px 0 #ff2d6b99,-2px 0 #2de0ff99;animation:glx 2.6s steps(2) infinite}
+@keyframes glx{0%,92%,100%{transform:translate(0,0)}93%{transform:translate(-2px,1px)}95%{transform:translate(2px,-1px)}97%{transform:translate(-1px,0)}}
+body[data-theme="parallax"] .gtitle{position:relative}
+body[data-theme="higan"]{--acc:#e6384f;--moth:#e6384f;--role:#e6384f;--ink:#0a0203;--panel:#140a0a;--line:#5c161f;--line2:#290a0e;--bone:#e7d6c8;--dim:#9e776a;color:var(--bone);font-family:'Shippori Mincho B1',Georgia,serif;background:linear-gradient(rgba(8,1,2,.30),rgba(4,0,1,.55)),url(bg_higanbana.jpg) center top/cover,#0a0203;background-attachment:fixed}
+body[data-theme="higan"] .gtitle,body[data-theme="higan"] h2,body[data-theme="higan"] .sub,body[data-theme="higan"] .tabs button{font-family:'Yuji Syuku','Shippori Mincho B1',serif!important}
+body[data-theme="higan"] .gtitle,body[data-theme="higan"] h2{font-family:'Yuji Syuku','Shippori Mincho B1',serif!important;color:#f0dcd0;text-shadow:0 0 18px rgba(226,59,54,.5),2px 2px 0 #000}
+body[data-theme="higan"] .attr input,body[data-theme="higan"] .asp .vl,body[data-theme="higan"] .asp .aspin,body[data-theme="higan"] #limite{color:var(--acc)}
+body[data-theme="vortice"]{--acc:#4dc98a;--moth:#4dc98a;--role:#4dc98a;--ink:#04100b;--panel:#071812;--line:#1e5037;--line2:#0d2418;--bone:#dde0cc;--dim:#839274;color:var(--bone);font-family:'EB Garamond',Georgia,serif;background:linear-gradient(rgba(5,10,8,.45),rgba(3,6,5,.72)),url(bg_vortice.jpg) center/cover,#04100b;background-attachment:fixed}
+body[data-theme="vortice"] .gtitle,body[data-theme="vortice"] h2{font-family:'Metamorphous',Georgia,serif!important;color:var(--bone)}
+body[data-theme="vortice"] .attr input,body[data-theme="vortice"] .asp .vl,body[data-theme="vortice"] .asp .aspin,body[data-theme="vortice"] #limite{color:var(--acc)}
+body[data-theme="vortice"] .sub{background:#04100b}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;border-radius:0!important}
+body{margin:0;background:var(--bg);color:var(--bone);font-family:'Pixelify Sans','VT323',monospace;font-size:17px;line-height:1.3;padding:16px 10px 40px;image-rendering:pixelated;transition:background .3s}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.head{text-align:center;margin-bottom:12px}
+.gtitle{font-family:'Jacquard 24',system-ui;font-size:70px;color:#f1ead7;line-height:.8;text-shadow:3px 3px 0 #000}
+.gsub{font-size:17px;letter-spacing:7px;color:var(--dim);text-transform:uppercase}
+.toolbar{max-width:1360px;margin:0 auto 12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tbtn{background:var(--ink);border:2px solid var(--line);color:var(--bone);text-transform:uppercase;letter-spacing:1px;font-size:15px;padding:6px 14px;cursor:pointer;font-family:'VT323',monospace}
+.tbtn:hover{border-color:var(--moth);color:#f1ead7}
+.wrap{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr;max-width:560px}}
+@media(max-width:560px){
+ body{padding:8px 5px 28px}
+ .gtitle{font-size:40px!important;line-height:1}
+ h2{font-size:22px!important}
+ .gsub{font-size:12px}
+ .toolbar{gap:5px;margin-bottom:9px}
+ .tbtn{font-size:12px;padding:5px 7px;letter-spacing:0}
+ .tbico{width:16px;height:16px;margin-right:4px}
+ .wrap{gap:11px}
+ .card{padding:2px}.card>.in{padding:8px 8px 9px}
+ .rule{margin:5px 0}
+ .stage{min-height:470px}
+ .rg{width:116px}
+ .rg .rnm{font-size:11px;letter-spacing:0}
+ .rg[data-k="bdir"],.rg[data-k="pdir"]{left:-4px}
+ .rg[data-k="besq"],.rg[data-k="pesq"]{right:-4px}
+ .prosbtn{width:18px;height:18px}
+ .cnt{margin:3px}
+ .attr{padding:4px 7px;gap:7px}.attr .nm{font-size:13px}.attr input{width:40px;font-size:22px}
+ .asp{padding:4px 7px}.asp .nm{font-size:12px}.asp .vl{font-size:22px}.asp .aspin{width:38px;font-size:22px}
+ .aicon{width:30px;height:30px}
+ .zona{gap:4px}.zona .zb{font-size:12px;padding:5px 2px}
+ .foa .bx img{height:38px}
+ #invgrid{grid-template-columns:repeat(3,1fr);gap:6px}
+ .tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs button{white-space:nowrap;flex:0 0 auto;font-size:14px;padding:6px 9px}
+ .thememenu{min-width:158px;max-height:62vh}
+ .portrait{width:108px;height:108px}
+ .prole{gap:7px;padding:5px 6px}.prole img{width:38px;height:38px}
+ .invmbox{max-width:94vw}
+}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border:2px solid var(--line);padding:3px;position:relative;box-shadow:inset 0 0 0 2px #000,inset 0 0 60px rgba(0,0,0,.85)}
+.card>.in{border:1px solid var(--line2);padding:11px 12px 12px;position:relative;overflow:hidden}
+.grain{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+h2{font-family:'Jacquard 24',system-ui;font-weight:400;font-size:34px;text-align:center;margin:0;color:#f1ead7;position:relative;z-index:2;line-height:.9;text-shadow:2px 2px 0 #000}
+.rule{height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px);margin:5px 0 10px;position:relative;z-index:2}
+.z{position:relative;z-index:2}
+label{display:block;font-size:15px;letter-spacing:1px;color:#a79e86;text-transform:uppercase;margin-bottom:1px}
+input,select,textarea{width:100%;background:var(--ink);border:1px solid var(--line);color:#f1ead7;font-family:'Pixelify Sans','VT323',monospace;font-size:16px;padding:3px 7px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--moth)}
+textarea{resize:vertical;min-height:44px}
+.grid{display:grid;gap:8px}.g2{grid-template-columns:1fr 1fr}
+.portrait{width:120px;height:120px;margin:0 auto 10px;border:2px solid var(--line);background:var(--ink) center/cover no-repeat;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:14px;text-align:center;image-rendering:pixelated}
+/* portrait emblem (per-theme) */
+#themeemblem{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:30px;height:30px;object-fit:contain;image-rendering:pixelated;display:none;z-index:5;filter:drop-shadow(0 1px 3px #000)}
+/* light-theme readability: kill the heavy dark inset glow */
+body[data-theme="diario"] .card,body[data-theme="dossie"] .card{box-shadow:inset 0 0 0 1px #0000002e}
+body[data-theme="diario"] .grain,body[data-theme="dossie"] .grain{opacity:.07}
+body[data-theme="dossie"]{--dim:#4a3a22}
+body[data-theme="diario"]{--dim:#5c5138}
+/* ===== molduras de retrato por tema ===== */
+.portframe .portrait{border-width:5px}
+body:not([data-theme]) .portrait,body[data-theme=""] .portrait{border:3px solid var(--acc);box-shadow:0 0 0 3px #15110c,0 0 0 6px var(--acc),0 0 0 9px #15110c,inset 0 0 0 2px #000a;image-rendering:pixelated}
+body:not([data-theme]) .stage::before,body[data-theme=""] .stage::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:100%;aspect-ratio:360/600;border:3px solid var(--acc);box-shadow:0 0 0 3px #15110c,0 0 0 6px var(--acc),inset 0 0 0 2px #000a;pointer-events:none;z-index:2;image-rendering:pixelated}
+body[data-theme="industrial"] .portrait{border:5px solid;border-image:linear-gradient(135deg,#8a7f66,#2a2620 60%,#6b6250) 1;box-shadow:0 0 0 2px #15120c,inset 0 0 8px #000}
+body[data-theme="medieval"] .portrait{border:6px ridge #5a5243;box-shadow:0 0 0 3px #0b0d14,inset 0 0 10px #000,0 0 10px #7d9ec044}
+body[data-theme="higan"] .portrait{border:5px solid #7a1118;box-shadow:0 0 0 2px #1a0405,0 0 14px #e6384f66,inset 0 0 10px #000}
+body[data-theme="vortice"] .portrait{border:4px solid #2e8f5e;box-shadow:0 0 0 2px #04100b,0 0 16px #39c56f88,inset 0 0 12px #39c56f33}
+body[data-theme="estrada"] .portrait{border:3px solid var(--acc);box-shadow:0 0 0 2px #0b0d09,inset 0 0 10px #000}
+body[data-theme="estrada"] #themeemblem{display:none!important}
+body[data-theme="estrada"] .bodywrap{filter:drop-shadow(0 0 14px #4c7a3a77) saturate(1.05)}
+body[data-theme="estrada"] .bodywrap::after{content:"";position:absolute;inset:0;background:url(fr_estrada_plants.png) center/contain no-repeat;pointer-events:none}
+body[data-theme="estrada"] .rg{background:#100d08f5!important;border-color:#6b5a3a}
+body[data-theme="estrada"] .rg.core{background:#0d0b07f8!important}
+body[data-theme="grimorio"] .portrait{border:2px solid #d4af37;box-shadow:0 0 0 1px #04050b,0 0 16px #d4af3766,inset 0 0 12px #000}
+body[data-theme="diario"] .portrait{border:9px solid #fbf7e8;box-shadow:2px 4px 9px #0004;transform:rotate(-2deg)}
+body[data-theme="diario"] .portwrap::before{content:"";position:absolute;top:-6px;left:40%;width:52px;height:17px;background:repeating-linear-gradient(90deg,#9fd0e0aa 0 7px,#7fb8c8aa 7px 14px);transform:rotate(-6deg);z-index:6}
+body[data-theme="hemogeia"] .portrait,body[data-theme="talasso"] .portrait,body[data-theme="entropia"] .portrait,body[data-theme="abscondito"] .portrait,body[data-theme="vetor"] .portrait{border:3px solid var(--acc);box-shadow:0 0 0 2px #000,0 0 14px var(--acc),inset 0 0 10px #0008}
+body[data-theme="cataclise"] .portrait{border:4px solid;border-image:linear-gradient(135deg,#ff4fd1,#9b5cff,#4bd1ff,#6fe66f,#ffd84b,#ff4f8b) 1;box-shadow:0 0 18px #ff4fd1aa,0 0 26px #4bd1ff55,inset 0 0 10px #0008}
+body[data-theme="parallax"] .portrait{border:3px solid #9fd14f;box-shadow:4px 0 0 #ff2d6b,-4px 0 0 #2de0ff,0 0 10px #9fd14f;animation:glx 2.4s steps(2) infinite}
+.sub{background:#1a1610;border:1px solid var(--line);padding:3px 8px;font-size:14px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin:9px 0 6px}
+.attr{display:flex;align-items:center;gap:9px;background:var(--ink);border:1px solid var(--line);padding:5px 9px}
+.attr .nm{flex:1;text-transform:uppercase;letter-spacing:.5px;font-size:16px}
+.attr input{width:46px;text-align:center;border:none;border-bottom:2px solid var(--dim);background:none;font-size:26px;color:var(--gore2);padding:0;font-family:'VT323',monospace}
+.aicon{width:36px;height:36px;object-fit:contain;image-rendering:pixelated;flex:none}
+.aspl{display:flex;align-items:center;gap:6px;min-width:0}
+.asp{display:flex;align-items:center;justify-content:space-between;background:var(--ink);border:1px solid var(--line);padding:5px 9px}
+.asp .nm{color:var(--dim);text-transform:uppercase;letter-spacing:.5px;font-size:15px}.asp .vl{font-size:25px;color:#f1ead7;flex:none;font-family:'VT323',monospace;display:flex;align-items:center;gap:3px}
+.asp .aspin{width:42px;text-align:center;border:none;border-bottom:2px solid var(--moth);background:none;font-size:25px;color:#f1ead7;padding:0;font-family:'VT323',monospace}
+.asp .aspin:focus{outline:none;border-color:var(--gore2)}
+.asp .aspre{background:none;border:none;color:var(--dim);cursor:pointer;font-size:14px;padding:0;line-height:1}.asp .aspre:hover{color:var(--moth)}
+.hint{font-size:15px;color:#9a917b;text-align:center;margin-top:6px}
+.badge{color:var(--moth)}.warn{color:var(--gore2)}
+.btn{background:var(--ink);border:2px solid var(--line);color:var(--bone);text-transform:uppercase;letter-spacing:2px;font-size:17px;padding:7px;cursor:pointer;width:100%;font-family:'VT323',monospace}
+.btn:hover{border-color:var(--moth);color:#f1ead7}
+/* estresse */
+.foa{display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.foa{align-items:flex-end}.foa .bx{display:flex;gap:8px;align-items:flex-end}.foa .bx img{height:44px;width:auto;max-width:46px;object-fit:contain;image-rendering:pixelated;opacity:.26;cursor:pointer;transition:opacity .2s,filter .2s;filter:grayscale(.6) brightness(.8)}.foa .bx img.on{opacity:1;filter:none}
+.ricon{width:30px;height:30px;image-rendering:pixelated;flex:none;opacity:.85}
+.limbtog{position:relative;width:34px;height:34px;flex:none;cursor:pointer;display:inline-block}
+.limbtog img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;transition:opacity .2s,filter .2s}
+.limbtog i{display:none;position:absolute;inset:-3px;pointer-events:none}
+.limbtog.partial img{opacity:.5;filter:saturate(.35) brightness(.8)}
+.limbtog.gone img{opacity:.2;filter:grayscale(1) brightness(.65)}
+.limbtog.gone i{display:flex;align-items:center;justify-content:center}
+.limbtog.gone i::after{content:"✕";color:#c9bfa8;font:700 22px system-ui;text-shadow:0 1px 2px #000}
+.limbtog:hover img{filter:drop-shadow(0 0 3px var(--moth))}
+.rnm{text-transform:uppercase;letter-spacing:1px;line-height:1}
+.pacnt{display:grid;grid-template-columns:26px 1fr 26px;align-items:center;background:var(--ink);border:1px solid var(--line)}
+.pacnt button{background:none;border:none;color:var(--bone);font:400 21px 'VT323',monospace;cursor:pointer;padding:0}.pacnt button:hover{color:var(--moth)}
+.pacnt .vv2{display:flex;align-items:center;justify-content:center;gap:3px;font-size:23px;color:var(--gore2);font-family:'VT323',monospace}
+.pacnt .vv2 input{width:26px;background:none;border:none;border-bottom:1px dotted var(--dim);color:var(--dim);font:400 16px 'VT323',monospace;text-align:center;padding:0}.pacnt .vv2 input:focus{outline:none;color:var(--moth)}
+.stage{position:relative;width:100%;min-height:590px;margin-top:2px}
+.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112%;height:98%;z-index:0}.ring [stroke]{stroke:var(--line);fill:none}
+.vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 50% 48%,transparent 52%,rgba(0,0,0,.75) 100%)}
+.bodywrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:99%;aspect-ratio:509/886;z-index:1;pointer-events:none}
+.bodywrap .lay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;transition:opacity .25s}.limb{opacity:0}
+.bodywrap .pros{opacity:0;z-index:2;filter:drop-shadow(0 0 4px #000)}
+.prosbtn{background:none;border:1px solid var(--line);color:var(--dim);cursor:pointer;font-size:12px;width:20px;height:20px;line-height:1;padding:0;margin-left:auto;flex:none}
+.prosbtn.on{color:var(--moth);border-color:var(--moth);box-shadow:0 0 5px var(--moth)}
+.rgh{display:flex;align-items:center;gap:6px}
+.rg{position:absolute;width:142px;background:#120f0bdd;border:1px solid var(--line);z-index:3}
+.rg.prosed{border-color:#8a6a3a;background:linear-gradient(#1c160edd,#0e0a06dd);box-shadow:inset 0 0 0 1px #000,0 0 9px #8a6a3a55}
+.rg.prosed .rnm{color:#c89a52}
+.rg.prosed .rgh::after{content:"⚙";margin-left:auto;color:#c89a52;font-size:12px}
+.rg.core{border-color:var(--dim);left:50%;top:47%;transform:translate(-50%,-50%);background:#0d0b08ee}
+.rgh{display:flex;align-items:center;justify-content:center;gap:6px;text-transform:uppercase;letter-spacing:1px;font-size:15px;padding:2px 4px;border-bottom:1px solid var(--line)}
+.rgh .tog{min-width:15px;height:15px;border:2px solid var(--dim);flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gore2);cursor:pointer;background:var(--ink);padding:0 1px;line-height:1}
+.rgh .tog:hover{border-color:var(--gore)}
+.rg.s1 .rgh{color:#c9a98f}.rg.s2 .rgh{color:#8f7f72;text-decoration:line-through}.rg.s1 .tog,.rg.s2 .tog{background:var(--gore2);border-color:var(--gore2);color:#f1ead7}.rg.s2 .cnt{opacity:.35;pointer-events:none}
+.cnt{display:grid;grid-template-columns:24px 1fr 24px;align-items:center;background:var(--ink);margin:4px;border:1px solid var(--line)}
+.cnt button{background:none;border:none;color:var(--bone);font:400 21px 'VT323',monospace;cursor:pointer;padding:0}.cnt button:hover{color:var(--moth)}
+.vv{display:flex;align-items:center;justify-content:center;gap:3px;font-size:21px;color:#f1ead7;font-family:'VT323',monospace}
+.vv .mx{width:20px;background:none;border:none;border-bottom:1px dotted var(--dim);color:var(--dim);font:400 16px 'VT323',monospace;text-align:center}.vv .mx:focus{outline:none;color:var(--moth)}
+/* zona de acerto */
+.zona{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:9px}
+.zona .zb{background:var(--ink);border:2px solid var(--line);color:var(--dim);cursor:pointer;padding:5px 2px;text-transform:uppercase;letter-spacing:1px;font-size:14px;font-family:'VT323',monospace}
+.zona .zb.on{border-color:var(--moth);color:#f1ead7;background:#141a22}
+.ztab{width:100%;font-size:16px;border-collapse:collapse}.ztab td{border:1px solid var(--line);padding:3px 7px}.ztab td:last-child{text-align:right;color:#f1ead7}
+/* rolagem */
+.dice{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.dice button{flex:1;min-width:40px;background:var(--ink);border:1px solid var(--line);color:var(--bone);cursor:pointer;font-size:16px;padding:5px 0;font-family:'VT323',monospace}
+.dice button:hover{border-color:var(--moth);color:var(--moth)}
+.hist{background:var(--ink);border:1px solid var(--line);height:120px;overflow-y:auto;padding:4px 8px;font-size:15px;color:#cfc7b0}.hist div{border-bottom:1px solid var(--line2);padding:1px 0}
+/* tabs */
+.tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:10px}
+.tabs button{flex:1;background:none;border:none;color:var(--dim);cursor:pointer;font-family:'Jacquard 24',system-ui;font-size:17px;padding:4px 1px}
+.tabs button.on{color:#f1ead7;border-bottom:3px solid var(--gore2);margin-bottom:-2px}
+.tab{display:none}.tab.on{display:block}
+.prole{display:flex;gap:9px;background:var(--ink);border:1px solid var(--line);padding:6px 8px;margin-bottom:6px;cursor:pointer;align-items:center}
+.prole:hover{border-color:var(--dim)}.prole.sel{border-color:var(--rc);background:#141a22;box-shadow:inset 3px 0 0 var(--rc)}
+.prole img{width:54px;height:54px;object-fit:contain;image-rendering:pixelated;flex:none}
+.prole .nos{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:10px;text-align:center;border:1px dashed var(--line);line-height:1.1}
+.prole .pbody{flex:1;min-width:0}
+.prole .pn{font-size:17px;color:#f1ead7;text-transform:uppercase;letter-spacing:1px;line-height:1}
+.prole .pa{font-size:13px;color:var(--rc);letter-spacing:1px;text-transform:uppercase;opacity:.85}
+.prole .pd{font-size:14px;color:#cfc7b0;line-height:1.22;margin:2px 0}
+.prole .pm{font-size:13px;color:var(--dim)}
+.mref{font-size:15px;color:#dcd3bd;margin-bottom:4px;line-height:1.25}.mref b{color:#f1ead7}
+.pdet{background:var(--ink);border:1px solid var(--line);border-top:none;margin:-7px 0 8px}
+.pdet summary{padding:4px 9px;cursor:pointer;font-size:15px;color:var(--moth);list-style:none}.pdet summary::-webkit-details-marker{display:none}
+.pdetbody{padding:2px 9px 8px;font-size:15px;color:#dcd3bd;line-height:1.3}
+.pk{margin:5px 0}.pk b{color:#f1ead7}.pk .spec{color:var(--moth)}
+.phab{margin:3px 0 4px 6px;padding-left:6px;border-left:2px solid var(--line)}.phab b{color:#e0c24a}
+.pdet.gerais summary{color:#e0c24a}
+.phsel{background:var(--ink);border:1px solid var(--line);padding:4px 7px;margin-bottom:4px;font-size:14px}
+.phsel.on{border-color:var(--role);box-shadow:inset 3px 0 0 var(--role)}
+.phsel.on .nm{color:var(--role)}
+.phsel .phhead{display:flex;align-items:center;gap:6px}
+.phsel .ck{width:14px;height:14px;border:2px solid var(--dim);flex:none;cursor:pointer;background:none;color:var(--moth);font-size:11px;padding:0;line-height:1}.phsel.on .ck{background:var(--role);border-color:var(--role);color:#060606}
+.phsel .nm{flex:1;color:#e0c24a;font-size:16px}
+.phsel .phdesc{font-size:14px;color:#cabfa8;line-height:1.25;margin-top:2px}
+.eqgrp{font-size:12px;color:var(--moth);text-transform:uppercase;letter-spacing:1px;margin:8px 0 4px;border-bottom:1px solid var(--line2);padding-bottom:1px}
+.eqrow{display:flex;gap:6px;margin-bottom:5px;align-items:flex-start}
+.eqadd{background:none;border:1px solid var(--line);color:var(--moth);cursor:pointer;font-size:15px;line-height:1;padding:2px 7px;flex:none;font-family:'VT323',monospace}.eqadd:hover{border-color:var(--moth);background:#141a22}
+.eqinfo{flex:1;min-width:0}.eqn{font-size:15px;color:#f1ead7}.eqn .eqsp{color:var(--dim)}.eqst{font-size:14px;color:#d2b49a}.eqef{font-size:14px;color:#cabfa8;line-height:1.25}
+.eqmod{font-size:14px;color:#cabfa8;line-height:1.25}.eqmod b{color:#e0c24a}
+.eqic{width:42px;height:42px;object-fit:cover;flex:none;border:1px solid var(--line2);image-rendering:pixelated}
+.eqmodrow{display:flex;gap:7px;align-items:flex-start;margin-bottom:6px}
+.habcard{background:var(--ink);border:1px solid var(--line);padding:4px 7px;margin-bottom:5px}
+.habtop{display:flex;gap:6px;align-items:center}.habn{flex:1;background:none;border:none;border-bottom:1px solid var(--line);color:#e0c24a;font-size:15px;padding:1px 0}.habn:focus{outline:none;border-color:var(--moth)}
+.habe{width:100%;background:none;border:none;color:#cabfa8;font-size:14px;line-height:1.25;min-height:34px;margin-top:2px;resize:vertical;font-family:'VT323',monospace}.habe:focus{outline:none}
+.acrow{font-size:14px;color:#cabfa8;line-height:1.3;margin-bottom:5px}.acrow b{color:#e0c24a}
+.mzrow{background:var(--ink);border:1px solid var(--line);padding:4px 8px;margin-bottom:5px}
+.mzrow .mzhead{display:flex;align-items:center;gap:8px}
+.mzic{width:38px;height:38px;object-fit:cover;flex:none;border:1px solid var(--line2);image-rendering:pixelated}
+.mzrow .ck{width:14px;height:14px;border:2px solid var(--dim);cursor:pointer;background:none;flex:none}.mzrow.on .ck{background:var(--gore2);border-color:var(--gore2)}
+.mzrow .nm{font-size:15px}.mzrow.on .nm{color:#f1ead7}
+.mzrow .mzdesc{font-size:14px;color:#cabfa8;line-height:1.25;margin-top:2px}
+/* conhecimentos */
+.con{background:var(--ink);border:1px solid var(--line);padding:5px 8px;margin-bottom:5px}
+.con .conhead{display:flex;align-items:center;gap:7px}
+.cicon{width:40px;height:40px;object-fit:cover;image-rendering:pixelated;flex:none;border:1px solid var(--line2)}
+.invcard{background:var(--ink);border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:4px;padding:7px 9px 8px;margin-bottom:8px;box-shadow:0 1px 3px #0004;transition:border-left-color .15s}
+.invcard:hover{border-left-color:var(--moth)}
+.invcard.eqp{border-left-color:var(--moth)}
+.invcard.broken{border-left-color:var(--gore2)}
+.invtop{display:flex;align-items:center;gap:9px}
+.invimg{width:46px;height:46px;flex:none;border:1px solid var(--line2);border-radius:3px;background:rgba(0,0,0,.24) center/cover no-repeat;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:10px;image-rendering:pixelated}
+.invimg:hover{border-color:var(--moth)}
+.invn{flex:1;background:none;border:none;border-bottom:1px dashed var(--line);color:#f1ead7;font-size:16px;letter-spacing:.3px;padding:2px 3px}.invn:focus{outline:none;border-color:var(--moth)}
+.invt{width:44px;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:3px;color:#f1ead7;text-align:center;font-size:15px;padding:2px}
+.inveq{display:flex;align-items:center;gap:2px;font-size:13px;color:var(--dim);cursor:pointer}.inveq input{width:auto}
+.invef{width:100%;background:none;border:none;color:#cabfa8;font-size:13px;line-height:1.25;min-height:0;height:20px;margin-top:3px;resize:vertical;font-family:'VT323',monospace}.invef:focus{outline:none;height:48px}
+.invdur{display:flex;align-items:center;gap:6px;margin-top:4px;padding-top:4px;border-top:1px dashed var(--line)}
+.invdur .dlb{color:var(--dim);font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+.invdur .invdm{width:34px;background:var(--ink);border:1px solid var(--line);color:#f1ead7;text-align:center;font-size:14px;font-family:'VT323',monospace;padding:1px}
+.invdur .dctl{display:flex;align-items:center;gap:5px}
+.invdur .dctl button{width:20px;height:20px;line-height:1;background:var(--ink);border:1px solid var(--line2);color:var(--moth);cursor:pointer;font-family:'VT323',monospace;font-size:16px;padding:0}
+.invdur .dctl button:hover{border-color:var(--moth)}
+.invdur .dbar{flex:1;height:7px;background:#1a1613;border:1px solid var(--line);position:relative;overflow:hidden}
+.invdur .dbar>i{display:block;height:100%;background:linear-gradient(90deg,#8a9b6a,#b9c98a);transition:width .18s}
+.invdur .dcur{font-family:'VT323',monospace;font-size:18px;color:#b9c98a;min-width:16px;text-align:center}
+.invdur .brk{color:var(--gore2);font-size:13px;letter-spacing:1px;font-weight:700}
+.invcard.broken{border-color:var(--gore2);border-style:dashed}
+.invcard.broken .invimg{filter:grayscale(1) brightness(.5)}
+.invcard.broken .invn{color:#8a7f72;text-decoration:line-through}
+.invcard.broken .dbar>i{background:var(--gore2)}
+.invcard.broken .dcur{color:var(--gore2)}
+.tbico{width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:6px;image-rendering:pixelated}
+#themebtn .tbico{margin-right:5px}
+.invmbox .fmh{font-family:'Jacquard 24',serif;font-weight:400;margin:0 0 10px;font-size:26px;color:var(--moth);text-align:center}
+.invmbox .mbig{display:block;width:100%;margin-top:12px;background:var(--ink);border:1px solid var(--moth);color:var(--bone);padding:9px;cursor:pointer;font-family:inherit;font-size:16px}
+.invmbox .mbig:hover{background:#ffffff14}
+.invmbox .fmhint{color:var(--dim);font-size:12px;margin-top:10px;line-height:1.3;text-align:center}
+.invmbox .prosinst{color:var(--bone);font-size:14px;margin-bottom:8px;text-align:center}
+.invmbox .prosrules{margin-top:14px;padding-top:10px;border-top:1px solid var(--line2);color:var(--dim);font-size:12px;line-height:1.5}
+.invmbox .prosrules b{color:var(--gore2)}
+.invmbox .mlchk{display:flex;align-items:center;gap:7px;color:var(--bone);font-size:13px;margin-top:10px;cursor:pointer}
+.invmbox .mlchk input{width:auto}
+.invmbox .frow{display:flex;gap:6px;margin-bottom:6px}
+.invmbox .fload{flex:1;text-align:left;background:var(--ink);border:1px solid var(--line);color:var(--bone);padding:8px 10px;cursor:pointer;font-family:inherit;font-size:15px}
+.invmbox .fload:hover{border-color:var(--moth);background:#ffffff12}
+.invmbox .fdel{width:34px;background:var(--ink);border:1px solid var(--gore);color:var(--gore2);cursor:pointer;flex:none}
+.invmbox .fdel:hover{background:var(--gore);color:#fff}
+.portwrap{position:relative}
+#themecrest{position:absolute;right:-8px;bottom:-8px;width:78px;height:78px;object-fit:contain;pointer-events:none;display:none;filter:drop-shadow(0 2px 5px #000) drop-shadow(0 0 8px var(--acc))}
+.themepick{position:relative}
+#themebtn{display:inline-flex;align-items:center;gap:6px}
+#themeico{display:inline-flex;align-items:center}
+#themeico img{width:20px;height:20px;object-fit:contain}
+#themeico .sw{width:15px;height:15px;border-radius:50%;display:inline-block;border:1px solid #0008}
+.thememenu{position:absolute;top:100%;left:0;margin-top:4px;background:var(--panel);border:1px solid var(--line);z-index:70;min-width:200px;max-height:72vh;overflow:auto;box-shadow:0 8px 24px #000c;padding:4px}
+.thememenu .thgrp{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 8px 2px;border-top:1px solid var(--line2);margin-top:3px}
+.thememenu .thgrp:first-child{border-top:none;margin-top:0}
+.thememenu .throw{display:flex;align-items:center;gap:9px;width:100%;background:none;border:none;color:var(--bone);padding:6px 8px;cursor:pointer;font-family:'Jacquard 24',system-ui;font-size:16px;letter-spacing:.5px;text-align:left}
+.thememenu .throw:hover{background:#ffffff14}
+.thememenu .throw img{width:26px;height:26px;object-fit:contain;flex:none}
+.thememenu .throw .sw{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid #0006}
+.thememenu .thcustom{padding:6px 8px;display:flex;flex-direction:column;gap:6px}
+.thememenu .thcustom label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--bone);font-size:13px}
+.thememenu .thcustom input[type=color]{width:42px;height:24px;padding:0;border:1px solid var(--line);background:none;cursor:pointer}
+.thememenu .accreset{background:none;border:1px solid var(--line);color:var(--dim);cursor:pointer;font-family:inherit;font-size:12px;padding:4px}
+.thememenu .accreset:hover{color:var(--bone);border-color:var(--moth)}
+.invtogrow{display:flex;gap:6px;margin-bottom:8px}
+.invvbtn{flex:1;background:var(--ink);border:1px solid var(--line);color:var(--dim);padding:4px 2px;cursor:pointer;font-family:inherit;font-size:14px;letter-spacing:.5px}
+.invvbtn.on{border-color:var(--moth);color:var(--bone);background:#141a22}
+#invgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.gcell{display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.gcell.empty{cursor:default}
+.gname{font-size:11px;line-height:1.1;color:var(--bone);text-align:center;height:24px;overflow:hidden;opacity:.85}
+.gbadges{position:absolute;top:1px;left:1px;display:flex;gap:2px;z-index:3}
+.gb{font-size:10px;line-height:1;padding:1px 3px;background:#000b;border:1px solid var(--line)}
+.gbp{color:var(--moth)}.gbe{color:var(--bone)}
+.gslot .gbrk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gore2);font:700 26px system-ui;text-shadow:0 1px 3px #000}
+.invprosb{color:var(--moth);font-size:16px;flex:none;cursor:default}
+.gslot{aspect-ratio:1;background:rgba(0,0,0,.24);border:1px solid var(--line2);position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gslot.fill{border-color:var(--line);background-size:78%;background-position:center;background-repeat:no-repeat;image-rendering:pixelated}
+.gslot.fill:hover{border-color:var(--moth);box-shadow:inset 0 0 12px #0008}
+.gslot .gph{color:var(--dim);font-size:11px;text-align:center;padding:2px;line-height:1.1;word-break:break-word}
+.gslot .gqt{position:absolute;bottom:0;right:2px;font-family:'VT323',monospace;font-size:16px;color:#f1ead7;text-shadow:1px 1px 0 #000,0 0 3px #000}
+.gslot .gdur{position:absolute;left:2px;right:2px;bottom:1px;height:3px;background:#1a1613;border:1px solid #0006}
+.gslot .gdur>i{display:block;height:100%;background:linear-gradient(90deg,#8a9b6a,#b9c98a)}
+.gslot.eqp{box-shadow:inset 0 0 0 2px var(--moth)}
+.gslot.broken{border-color:var(--gore2);border-style:dashed;filter:grayscale(.75) brightness(.7)}
+.gslot.broken .gdur>i{background:var(--gore2)}
+.gslot.empty{cursor:default;opacity:.4}
+.invmodal{position:fixed;inset:0;background:#000000cc;display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.invmodal.on{display:flex}
+.invmbox{background:var(--panel);border:2px solid var(--line);max-width:340px;width:100%;padding:14px 16px;position:relative;max-height:88vh;overflow:auto}
+.invmbox .mclose{position:absolute;top:6px;right:8px;background:none;border:none;color:var(--dim);font-size:20px;cursor:pointer;width:auto;padding:0}
+.invmbox .mimg{width:92px;height:92px;margin:4px auto 10px;border:1px solid var(--line2);background:#000 center/contain no-repeat;image-rendering:pixelated;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:11px}
+.invmbox label.ml{display:block;color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin:7px 0 2px}
+.invmbox .mrow{display:flex;gap:8px;align-items:center}
+.invmbox .mdel{background:var(--ink);border:1px solid var(--gore);color:var(--gore2);margin-top:12px;cursor:pointer;padding:5px}
+.invmbox .mbrk{color:var(--gore2);font-weight:700;letter-spacing:1px;text-align:center;margin-top:6px}
+.con .ck{width:15px;height:15px;border:2px solid var(--dim);flex:none;cursor:pointer;background:none;color:var(--moth);font-size:12px;padding:0}.con.esp .ck{background:var(--moth);border-color:var(--moth);color:#060606}
+.con .nm{flex:1;font-size:16px}.con .b2{font-size:13px;color:var(--dim)}.con.esp .b2{color:var(--moth)}
+.con .condesc{font-size:14px;color:#cabfa8;line-height:1.25;margin-top:3px}
+.con .roll{background:none;border:1px solid var(--line);color:var(--bone);cursor:pointer;font-size:13px;padding:1px 6px;font-family:'VT323',monospace}.con .roll:hover{border-color:var(--moth);color:var(--moth)}
+.con .res{min-width:24px;text-align:center;font-size:18px;color:#f1ead7}
+/* listas / detalhes */
+.row{display:flex;gap:5px;margin-bottom:5px;align-items:flex-start}
+.row .x{background:none;border:1px solid var(--line);color:var(--dim);cursor:pointer;padding:2px 7px;font-size:15px;font-family:'VT323',monospace}.row .x:hover{border-color:var(--gore);color:var(--gore2)}
+.addln{background:none;border:2px dashed var(--line);color:var(--dim);cursor:pointer;width:100%;padding:5px;text-transform:uppercase;letter-spacing:2px;font-size:15px;font-family:'VT323',monospace}.addln:hover{border-color:var(--moth);color:var(--moth)}
+details{background:var(--ink);border:1px solid var(--line);margin-bottom:5px}
+summary{display:flex;align-items:center;gap:7px;padding:4px 8px;cursor:pointer;font-size:16px;list-style:none}summary::-webkit-details-marker{display:none}
+summary .mk{width:14px;height:14px;border:2px solid var(--gore);flex:none;background:var(--ink)}details[data-on] summary .mk{background:var(--gore2)}
+summary .nm{flex:1;text-transform:uppercase;letter-spacing:1px}summary .ar{color:var(--dim)}
+.body-t{padding:0 10px 8px 30px;font-size:15px;color:#cfc7b0;line-height:1.3}
+.opt{border:1px solid var(--line);padding:6px 9px;margin-bottom:6px;font-size:15px;line-height:1.3}.opt b{color:var(--gore2);text-transform:uppercase;letter-spacing:1px;font-size:14px}
+.chkrow{display:flex;align-items:center;gap:8px;background:var(--ink);border:1px solid var(--line);padding:3px 9px;margin-bottom:5px;font-size:15px}
+.chkrow .ck{width:14px;height:14px;border:2px solid var(--dim);cursor:pointer;background:none;flex:none}.chkrow.on .ck{background:var(--gore2);border-color:var(--gore2)}
+/* ===== pontos de ação em pips ===== */
+.papips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;justify-content:center}
+.pip{width:19px;height:19px;border-radius:50%;border:2px solid var(--acc);background:transparent;cursor:pointer;transition:transform .1s,background .1s;box-shadow:inset 0 0 0 2px #0006;padding:0}
+.pip.on{background:var(--acc);box-shadow:0 0 7px var(--acc),inset 0 0 0 1px #0008}
+.pip:hover{transform:scale(1.15)}
+/* ===== botões de bônus de conhecimento ===== */
+.espb{width:21px;height:21px;border:1px solid var(--line);background:var(--ink);color:var(--bone);cursor:pointer;font-size:14px;line-height:1;border-radius:3px;vertical-align:middle;padding:0}
+.espb:hover{border-color:var(--moth);color:var(--acc)}
+/* ===== slot de adicionar na grade ===== */
+.gslot.gaddslot{cursor:pointer;color:var(--dim);font:300 30px system-ui;opacity:.55;border-style:dashed;background:rgba(0,0,0,.18)}
+.gslot.gaddslot:hover{opacity:1;border-color:var(--moth);color:var(--moth);box-shadow:inset 0 0 12px #0006}
+/* ===== capitulares iluminadas ===== */
+h2::first-letter{font-size:1.4em;color:var(--acc);text-shadow:2px 2px 0 #000,0 0 12px var(--acc);-webkit-text-fill-color:var(--acc)}
+.nomerow{display:flex;align-items:center;gap:8px}
+.nomerow input{flex:1;min-width:0}
+.namecap{flex:none;width:34px;height:42px;display:flex;align-items:center;justify-content:center;font-family:'UnifrakturCook','Jacquard 24',serif;font-size:30px;line-height:1;color:var(--acc);text-shadow:2px 2px 0 #000,0 0 8px var(--acc);border:1px solid var(--line);background:var(--ink)}
+.namecap:empty{display:none}
+/* ===== retrato: estado de morte (limite de estresse ou membro perdido) ===== */
+.portrait{position:relative;overflow:hidden}
+.portrait::after{content:"";position:absolute;inset:0;background:url(fr_death_x.png) center/116% no-repeat;opacity:0;transition:opacity .45s;pointer-events:none;z-index:4}
+.portrait.dead::after{opacity:1}
+.portrait.dead{filter:grayscale(1) contrast(1.6) brightness(.92)}
+.portrait.dead::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.55;mix-blend-mode:overlay;background-image:repeating-radial-gradient(#0000 0 1px,#0000000d 1px 2px),repeating-linear-gradient(0deg,#00000014 0 1px,transparent 1px 3px)}
+/* ===== faixas tipográficas (tickers) ===== */
+.ticker{overflow:hidden;white-space:nowrap;background:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);height:24px;line-height:24px;opacity:.92;border-radius:2px;margin:-4px 0 2px}
+.ticker .trk{display:inline-block;animation:tickmove 30s linear infinite;font-size:12px;letter-spacing:2px;color:var(--acc);will-change:transform}
+.ticker .trk span{margin:0 7px;text-transform:uppercase}
+.ticker .trk i{opacity:.55;font-style:normal;margin:0 1px}
+.ticker .g{font-family:'UnifrakturCook','Jacquard 24',serif;text-transform:none;font-size:15px;vertical-align:-1px}
+.ticker .s{font-family:'EB Garamond',Georgia,serif;font-style:italic;letter-spacing:1px;text-transform:none}
+.ticker .c{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600}
+@keyframes tickmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ===== selo art déco ===== */
+.sealwrap{max-width:1360px;margin:14px auto 28px;text-align:center;color:var(--acc);opacity:.9}
+.sealsvg{width:210px;height:auto;filter:drop-shadow(0 0 7px currentColor)}
+.sealsvg .sealini{font-family:'Cinzel Decorative','Cinzel',serif;font-size:21px;font-weight:700;letter-spacing:1px}
+.sealtag{font-family:'Oswald','Arial Narrow',sans-serif;letter-spacing:6px;font-size:12px;margin-top:3px;color:var(--dim);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="head"><div class="gtitle">Oblívio</div><div class="gsub">ficha de persona</div></div>
+<div class="toolbar">
+  <button class="tbtn" id="btnsaveficha"><img class="tbico" src="ic_save.png" alt="">Salvar ficha</button>
+  <button class="tbtn" id="btnloadficha"><img class="tbico" src="ic_load.png" alt="">Carregar ficha</button>
+  <button class="tbtn" id="btnnew">✦ Nova</button>
+  <div class="themepick" id="themepick">
+    <button class="tbtn" id="themebtn"><img class="tbico" id="themebico" src="ic_carnica.png" alt=""><span id="themelab">Carniça</span> ▾</button>
+    <div class="thememenu" id="thememenu" style="display:none"></div>
+  </div>
+</div>
+<div class="wrap">
+
+<!-- COLUNA 1 -->
+<div class="col">
+  <div class="card"><div class="in"><span class="grain"></span>
+    <h2>Persona</h2><div class="rule"></div>
+    <div class="z">
+      <div class="portwrap"><div class="portrait" id="portrait" title="clique p/ enviar retrato">retrato</div><img id="themecrest" alt=""><img id="themeemblem" alt=""></div>
+      <input type="file" id="pfile" accept="image/*" style="display:none">
+      <div class="grid" style="gap:7px">
+        <div><label>Nome</label><input id="nome"></div>
+        <div><label>Jogador</label><input id="jogador"></div>
+        <div><label>Motivação</label><input id="motivacao" list="motivlist" placeholder="o que move sua Persona"><datalist id="motivlist"></datalist></div>
+        <div><label>Papel</label><select id="papel">
+          <option value="quem_age">Quem Age</option><option value="quem_comanda">Quem Comanda</option>
+          <option value="quem_cuida">Quem Cuida</option><option value="quem_produz">Quem Produz</option>
+          <option value="quem_protege">Quem Protege</option><option value="quem_resolve">Quem Resolve</option>
+          <option value="quem_sabe">Quem Sabe</option></select>
+          <div style="text-align:center;margin-top:6px"><img id="papelsym" alt="" style="height:100px;image-rendering:pixelated;display:none;filter:drop-shadow(0 2px 3px #000)"></div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="ticker" data-txt="Sobreviva ao Festival|ESCURIDÃO|Oblívio|Não olhe para trás"></div>
+  <div class="card"><div class="in"><span class="grain"></span>
+    <h2>Ações & Habilidades</h2><div class="rule"></div>
+    <div class="z grid g2" style="gap:8px">
+      <div><label>Pontos de Ação</label><div class="pacnt"><button id="pa_d">&minus;</button><span class="vv2"><span id="pa_c">5</span>/<input id="pa_m" value="5"></span><button id="pa_u">+</button></div><div class="papips" id="papips"></div></div>
+      <div><label>Evoluções</label><input id="evolucoes"></div>
+    </div>
+    <details class="pdet z" style="margin:6px 0"><summary>▾ Ações de Cena (custo em PA)</summary><div class="pdetbody" id="acoes"></div></details>
+    <div class="sub z">Habilidade Inicial (do Papel)</div>
+    <div class="z" id="habinicial" style="background:var(--ink);border:1px solid var(--line);border-left:3px solid var(--role);padding:6px 9px;font-size:16px;color:#f1ead7"></div>
+    <div class="sub z">Habilidades Únicas do Papel</div>
+    <div class="z" id="papelhabs"></div>
+    <div class="sub z">Outras adquiridas</div>
+    <div class="z" id="habil"></div>
+    <select class="z" id="habpick" style="margin-top:4px"></select>
+  </div></div>
+  <div class="card"><div class="in"><span class="grain"></span>
+    <h2>Usos de Coragem</h2><div class="rule"></div>
+    <div class="z">
+      <div class="opt"><b>Aumentar Extremo</b> — após um Sucesso Extremo em Teste Composto, gaste 1 Coragem e receba +2 sucessos. <span style="color:var(--dim)">(1 por Sucesso Extremo)</span></div>
+      <div class="opt"><b>Comprar Sucessos</b> — após uma Falha, antes da consequência, gaste Coragem igual ao nível da falha e vire Sucesso Regular. <span style="color:var(--dim)">(1 Falha Regular · 2 Falha Extrema)</span></div>
+      <div class="opt"><b>Recuperar Estresse</b> — por Coragem gasta, recupere PE igual ao seu Fôlego, distribuído nas regiões. <span style="color:var(--dim)">(1 por uso · só no seu turno, sem custo de PA)</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- COLUNA 2 -->
+<div class="col">
+  <div class="ticker" data-txt="A carne lembra|HÁ FOME NO SILÊNCIO|Conte seus dedos|ESCURIDÃO"></div>
+  <div class="card"><div class="in"><span class="grain"></span>
+    <h2>Estresse</h2><div class="rule"></div>
+    <div class="z foa"><span>Fora de Ação</span><span class="bx" id="foabx"><img src="foa1.png" alt="1ª vez" title="1ª vez — No Chão + Sem Reação; ao se recuperar, recupera ½ do limite máximo · role Fardo"><img src="foa2.png" alt="2ª vez" title="2ª vez — No Chão + Sem Reação; ao se recuperar, recupera Fôlego +1 · role Fardo"><img src="foa3.png" alt="3ª = morte" title="3ª vez — morte"></span></div>
+    <div class="z" style="text-align:center;font-size:15px;color:var(--dim)">Limite: <span class="badge" id="limite">0</span> · distrib.: <span id="distr">0</span></div>
+    <div class="stage">
+      <svg class="ring" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true" fill="none"><rect x="36" y="30" width="328" height="360" stroke-width="2"/><circle cx="200" cy="210" r="188" stroke-width="2"/><g stroke-width="1.5"><path d="M36 30h20M36 30v20 M364 30h-20M364 30v20 M36 390h20M36 390v-20 M364 390h-20M364 390v-20"/></g></svg>
+      <div class="bodywrap">
+        <img class="lay" data-k="torso" src="corpo_torso.png" alt="">
+        <img class="lay limb" data-k="bdir" data-st="0" src="corpo_bdir.png"><img class="lay limb" data-k="bdir" data-st="1" src="corpo_bdir_s2.png">
+        <img class="lay limb" data-k="besq" data-st="0" src="corpo_besq.png"><img class="lay limb" data-k="besq" data-st="1" src="corpo_besq_s2.png">
+        <img class="lay limb" data-k="pdir" data-st="0" src="corpo_pdir.png"><img class="lay limb" data-k="pdir" data-st="1" src="corpo_pdir_s1.png">
+        <img class="lay limb" data-k="pesq" data-st="0" src="corpo_pesq.png"><img class="lay limb" data-k="pesq" data-st="1" src="corpo_pesq_s1.png">
+        <img class="lay pros" data-k="bdir" src="pros3_bdir.png"><img class="lay pros" data-k="besq" src="pros3_besq.png"><img class="lay pros" data-k="pdir" src="pros3_pdir.png"><img class="lay pros" data-k="pesq" src="pros3_pesq.png">
+      </div>
+      <div class="vig"></div>
+      <div class="rg core" data-k="torso"><div class="rgh"><img class="ricon" src="it_torso.png" alt="">Torso</div><div class="cnt"><button data-d>&minus;</button><span class="vv"><span class="cur">0</span>/<input class="mx" value="0"></span><button data-u>+</button></div></div>
+      <div class="rg" data-k="bdir" style="top:40px;left:0"><div class="rgh"><span class="limbtog" data-amp data-k="bdir"><img src="it_bdir.png" alt=""><i></i></span><span class="rnm">Braço Dir.</span><button class="prosbtn" data-k="bdir" title="Prótese">⚙</button></div><div class="cnt"><button data-d>&minus;</button><span class="vv"><span class="cur">0</span>/<input class="mx" value="0"></span><button data-u>+</button></div></div>
+      <div class="rg" data-k="besq" style="top:40px;right:0"><div class="rgh"><span class="limbtog" data-amp data-k="besq"><img src="it_besq.png" alt=""><i></i></span><span class="rnm">Braço Esq.</span><button class="prosbtn" data-k="besq" title="Prótese">⚙</button></div><div class="cnt"><button data-d>&minus;</button><span class="vv"><span class="cur">0</span>/<input class="mx" value="0"></span><button data-u>+</button></div></div>
+      <div class="rg" data-k="pdir" style="bottom:22px;left:0"><div class="rgh"><span class="limbtog" data-amp data-k="pdir"><img src="it_pdir.png" alt=""><i></i></span><span class="rnm">Perna Dir.</span><button class="prosbtn" data-k="pdir" title="Prótese">⚙</button></div><div class="cnt"><button data-d>&minus;</button><span class="vv"><span class="cur">0</span>/<input class="mx" value="0"></span><button data-u>+</button></div></div>
+      <div class="rg" data-k="pesq" style="bottom:22px;right:0"><div class="rgh"><span class="limbtog" data-amp data-k="pesq"><img src="it_pesq.png" alt=""><i></i></span><span class="rnm">Perna Esq.</span><button class="prosbtn" data-k="pesq" title="Prótese">⚙</button></div><div class="cnt"><button data-d>&minus;</button><span class="vv"><span class="cur">0</span>/<input class="mx" value="0"></span><button data-u>+</button></div></div>
+    </div>
+    <div class="hint z">Clique no membro pra perdê-lo (Guilhotina) — braços e pernas viram cotoco.</div>
+  </div></div>
+  <div class="card" style="order:-1"><div class="in"><span class="grain"></span>
+    <h2>Atributos & Aspectos</h2><div class="rule"></div>
+    <div class="z grid g2" style="gap:7px">
+      <div class="grid" style="gap:6px">
+        <div class="attr"><img class="aicon" src="atr_carne.png" alt=""><span class="nm" style="color:#d7463e">Carne</span><input type="number" min="0" max="10" id="carne" value="0"></div>
+        <div class="attr"><img class="aicon" src="atr_forca.png" alt=""><span class="nm" style="color:#d7418f">Força</span><input type="number" min="0" max="10" id="forca" value="0"></div>
+        <div class="attr"><img class="aicon" src="atr_prontidao.png" alt=""><span class="nm" style="color:#6a5ad7">Prontidão</span><input type="number" min="0" max="10" id="fuga" value="0"></div>
+        <div class="attr"><img class="aicon" src="atr_determinacao.png" alt=""><span class="nm" style="color:#e0c24a">Determ.</span><input type="number" min="0" max="10" id="determinacao" value="0"></div>
+        <div class="attr"><img class="aicon" src="atr_mente.png" alt=""><span class="nm" style="color:#3fc29a">Mente</span><input type="number" min="0" max="10" id="mente" value="0"></div>
+      </div>
+      <div class="grid" style="gap:6px">
+        <div class="asp"><span class="aspl"><img class="aicon" src="asp_folego.png" alt=""><span class="nm" style="color:#e09a4a">Fôlego</span></span><span class="vl" id="a_folego">0</span></div>
+        <div class="asp"><span class="aspl"><img class="aicon" src="asp_dor.png" alt=""><span class="nm" style="color:#d7463e">Dor</span></span><span class="vl" id="a_dano">0</span></div>
+        <div class="asp"><span class="aspl"><img class="aicon" src="asp_coragem.png" alt=""><span class="nm" style="color:#45c255">Coragem</span></span><span class="vl"><input class="aspin" id="a_coragem" type="number" value="0"><button class="aspre" data-t="cor" title="voltar ao valor base">↻</button></span></div>
+        <div class="asp"><span class="aspl"><img class="aicon" src="asp_protecao.png" alt=""><span class="nm" style="color:#9a52d7">Prot.</span></span><span class="vl"><span id="a_protecao">0</span> <input type="number" id="protbonus" value="0" title="bônus equip." style="width:30px;display:inline;text-align:center;font-size:15px;padding:0;color:var(--dim)"></span></div>
+        <div class="asp"><span class="aspl"><img class="aicon" src="asp_velocidade.png" alt=""><span class="nm" style="color:#4a74d7">Veloc.</span></span><span class="vl"><input class="aspin" id="a_velocidade" type="number" value="0"><button class="aspre" data-t="vel" title="voltar ao valor base">↻</button></span></div>
+      </div>
+    </div>
+    <div class="hint z" id="attrsum">Distribuídos: 0 / 10</div>
+  </div></div>
+</div>
+
+<!-- COLUNA 3 -->
+<div class="col">
+  <div class="card"><div class="in"><span class="grain"></span>
+    <h2>Zona de Acerto</h2><div class="rule"></div>
+    <div class="z zona" id="zona"><button class="zb" data-z="reduzida">Reduzida</button><button class="zb on" data-z="normal">Normal</button><button class="zb" data-z="aumentada">Aumentada</button></div>
+    <table class="ztab z"><tbody id="ztab"></tbody></table>
+    <div class="hint z">Compare o 1d20 (+2 se especializado). Combate: 1 D20 por região arriscada; Sucesso −1 Proteção (Extremo −2), Falha = PE na região.</div>
+    <div class="hint z" style="color:var(--dim)">Forçar (após falhar, antes da consequência): +1d4 sofrendo 2 PE (Combate ou Conhec. especializado) ou 4 PE (não especializado).</div>
+  </div></div>
+  <div class="ticker" data-txt="Nada é sagrado|O MEDO É COMBUSTÍVEL|Oblívio|A noite tem dentes"></div>
+  <div class="card"><div class="in"><span class="grain"></span>
+    <div class="z tabs" id="tabs"><button data-t="con" class="on">Conhec.</button><button data-t="inv">Itens</button><button data-t="pap">Papéis</button><button data-t="maz">Mazelas</button><button data-t="not">Notas</button></div>
+    <div class="z tab on" id="tab-con">
+      <div style="text-align:center;font-size:15px;color:var(--dim);margin-bottom:7px">Especializados: <span id="espcount">0</span>/<span class="badge" id="esptotal">3</span> <button class="espb" id="espminus" title="menos (p/ ajustar Quem Sabe)">&minus;</button><button class="espb" id="espplus" title="mais (Quem Sabe / Sabe-tudo)">+</button> <span style="font-size:12px">(3+½ Mente<span id="espbtxt"></span>)</span></div>
+      <div id="conlist"></div>
+    </div>
+    <div class="z tab" id="tab-inv">
+      <div style="text-align:center;font-size:14px;color:var(--dim);margin-bottom:7px">Espaços: <span id="invused">0</span>/<span class="badge" id="invmax">5</span></div>
+      <div class="invtogrow"><button class="invvbtn on" id="vlist">☰ Lista</button><button class="invvbtn" id="vgrid">▦ Grade</button></div>
+      <div id="inv"></div>
+      <div id="invgrid" style="display:none"></div>
+      <button class="addln" id="additem">+ item</button>
+      <details class="pdet" style="margin-top:8px"><summary>▾ Catálogo de Equipamentos</summary><div class="pdetbody" id="catalog"></div></details>
+    </div>
+    <div class="z tab" id="tab-pap">
+      <div id="paplist"></div>
+      <div class="sub">Motivações (1d? livre — até 3 Coragem por partida)</div><div id="motivref"></div>
+    </div>
+    <div class="z tab" id="tab-maz">
+      <div class="sub">Fardos (1d6, permanentes)</div><div id="fardos"></div>
+      <div class="sub">Mazelas</div><div id="mazbox"></div>
+      <textarea id="mazoutras" placeholder="outras mazelas..."></textarea>
+      <div class="sub">Menos Regiões (escolha 1 habilidade)</div>
+      <div class="opt"><b>Adaptação (1PA)</b> — reduz a dificuldade de um Teste de Combate ou Conhecimento que use seu corpo (Coesão Narrativa).</div>
+      <div class="opt"><b>Cálculo Defensivo (Passivo)</b> — +1 de Proteção máxima para cada região abaixo de 5 que você não possua.</div>
+      <div class="opt"><b>Outra Vez (Passivo)</b> — pode arriscar a mesma região várias vezes em Testes de Combate (máx. 5 arriscadas no total).</div>
+      <div class="sub">Próteses &amp; Amparos</div>
+      <div class="opt"><b>Prótese (Equip. Durável)</b> — ocupa 3 espaços; Limite de Estresse 5. Só cura por Habilidades ou Kit de Ferramentas. Destruída após 3+ Falhas Extremas (o Kit reduz as falhas). Aceita 1 Modificação.</div>
+      <div class="opt"><b>Amparo (Passivo)</b> — um Equipamento Durável vira região de corpo (não ocupa inventário); destruído ao atingir o limite de Estresse.</div>
+      <textarea id="menosreg" placeholder="minha escolha..."></textarea>
+    </div>
+    <div class="z tab" id="tab-not">
+      <label>História / Descrição</label><textarea id="descricao" style="min-height:80px"></textarea>
+      <label style="margin-top:7px">Anotações</label><textarea id="notas" style="min-height:80px"></textarea>
+    </div>
+  </div></div>
+</div>
+</div>
+<div class="hint" style="margin-top:14px">Oblívio RPG · ficha não oficial · salva automática no navegador</div>
+<footer class="sealwrap"><svg class="sealsvg" viewBox="0 0 260 112" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M132 60 L72 60 M132 68 L60 68 M132 76 L76 76"/><path d="M128 60 L188 60 M128 68 L200 68 M128 76 L184 76"/><path d="M44 54 l13 16 -13 16 M53 54 l13 16 -13 16"/><path d="M216 54 l-13 16 13 16 M207 54 l-13 16 13 16"/><path d="M130 18 L164 80 L96 80 Z"/><path d="M130 34 L150 74 L110 74 Z"/></g><text x="130" y="64" text-anchor="middle" dominant-baseline="middle" class="sealini" id="sealini" fill="currentColor">OB</text></svg><div class="sealtag">· Oblívio RPG ·</div></footer>
+<div class="invmodal" id="invmodal"><div class="invmbox" id="invmbox"></div></div>
+<div class="invmodal" id="fichamodal"><div class="invmbox" id="fichabox"></div></div>
+<div class="invmodal" id="prosmodal"><div class="invmbox" id="prosbox"></div></div>
+
+<script>
+const KEY='oblivio-ficha-v3',flr=Math.floor,$=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+['estresse','conh','maz','fardos','habsel','pros'].forEach(k=>S[k]=S[k]||{});['habil','inv','hist'].forEach(k=>S[k]=S[k]||[]);S.foa=S.foa||0;S.zona=S.zona||'normal';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ROLES={
+ quem_age:{nome:'Quem Age',lim:15,hab:'Voracidade (Passivo)',sym:'pap_age.png',cor:'#d4342a',arq:'A principal arma do grupo, enfrentando as ameaças de frente. É o Papel dos combatentes.',attr:'Força e Prontidão'},
+ quem_comanda:{nome:'Quem Comanda',lim:10,hab:'Companhia (Passivo)',sym:'pap_comanda2.png',cor:'#d6a32e',arq:'O principal vínculo do grupo, liderando criaturas para combater as adversidades. É o Papel dos mentores.',attr:'Carne e Determinação'},
+ quem_cuida:{nome:'Quem Cuida',lim:10,hab:'Ajudar os Necessitados (2PA)',sym:'pap_cuida.png',cor:'#4caf6a',arq:'O principal suporte do grupo, mantendo todos de pé. É o Papel daqueles que curam.',attr:'Determinação e Mente'},
+ quem_produz:{nome:'Quem Produz',lim:15,hab:'Gambiarra (3PA)',sym:'pap_produz3.png',cor:'#d9812f',arq:'O principal recurso do grupo, produzindo itens diversos. É o Papel dos inventores.',attr:'Força e Mente'},
+ quem_protege:{nome:'Quem Protege',lim:20,hab:'Escudo Humano (Passivo)',sym:'pap_protege5.png',cor:'#4a74d7',arq:'A principal defesa do grupo, protegendo todos do mal. É o Papel dos guardiões.',attr:'Carne e Prontidão'},
+ quem_resolve:{nome:'Quem Resolve',lim:15,hab:'Dar uma Mãozinha (Passivo)',sym:'pap_resolve3.png',cor:'#9a5ccc',arq:'A carta na manga do grupo, auxiliando em diversas situações. É o Papel dos estrategistas.',attr:'Carne e Determinação'},
+ quem_sabe:{nome:'Quem Sabe',lim:10,hab:'Repertório de Conhecimento (Passivo)',sym:'pap_sabe4.png',cor:'#35b5c0',arq:'A principal fonte de conhecimento do grupo, sabendo de tudo um pouco. É o Papel dos estudiosos.',attr:'Determinação e Mente'}};
+const ROLE_ORDER=['quem_age','quem_comanda','quem_cuida','quem_produz','quem_protege','quem_resolve','quem_sabe'];
+const MOTIV=[['Alcançar o Ideal','tornar seus sonhos reais, seja um bem ou uma utopia.'],['Encontrar Aquilo','buscar algo ou alguém fora do seu alcance.'],['Retribuir','devolver ao mundo o bem ou o mal que sofreu.'],['Salvar Aquilo','manter em segurança algo que vale a sua vida.'],['Seguir as Regras','sua âncora: um código, fé, lei ou moral.'],['Se Redimir','reparar ou apagar um arrependimento do passado.']];
+const HAB={
+ quem_age:{esp:['Duelo','Engenhosidade','Esforço','Mundo','Rastro','Reflexos'],ini:['Voracidade (Passivo)','na 1ª vez que causar dano na cena de Combate, dobre sua Dor.'],un:[['Ataque em Dupla (5PA)','escolha uma Persona adjacente; ambas atacam o mesmo alvo juntas (ela não gasta PA). Se a Proteção do alvo já for 0, o PE é automático.'],['Estocada (2PA)','mova ao menos 1 Casa e Ataque sem gastar PA. Se zerar a Proteção do alvo, cause PE extra igual às Casas avançadas.'],['Sede de Sangue (Passivo)','ao eliminar um alvo, recupere PE igual ao dano que ele sofreu no golpe final.']]},
+ quem_comanda:{esp:['Duelo','Emocional','Esforço','Místico','Mundo','Social'],ini:['Companhia (Passivo)','adquire uma Companhia — região extra (até 5 PE) que volta na próxima Cena e concede Conhecimento, Habilidade, bônus de Aspecto e espaços de inventário.'],nota:'Tipos de Companhia: <b>Devota</b> (+1 Velocidade · Devoção), <b>Guardiã</b> (+1 Proteção · Salvaguarda), <b>Hábil</b> (+1 Coragem · Habilidosa).',un:[['Lamber Feridas (2PA)','recupera PE da Companhia = ½ Determinação; usos entre Descansos = Fôlego +1.'],['Passeio (Passivo)','ao fim da Cena, teste de Social; com sucesso, +1 Coragem.'],['Pega! (2PA)','alvo até distância 3; teste de Duelo; com sucesso reduz a Proteção dele em 1d4 e a Companhia recebe esse PE.']]},
+ quem_cuida:{esp:['Emocional','Esforço','Místico','Mundo','Saber','Social'],ini:['Ajudar os Necessitados (2PA)','recupera PE = ½ Mente de um alvo adjacente (ou divide entre dois); usos entre Descansos = Fôlego +1.'],un:[['Abrir Feridas (Passivo)','após causar dano, gaste 2PA p/ dano extra = total que curou de outras Personas nessa Cena. 1×/Cena.'],['Bálsamo (1PA)','remove uma Mazela de si ou de adjacente, exceto "No Escuro".'],['Última Esperança (4PA)','você e os aliados curam PE = sua Mente; repete nos próximos 2 turnos sem PA. 1× entre Descansos.']]},
+ quem_produz:{esp:['Engenhosidade','Esforço','Místico','Mundo','Rastro','Saber'],ini:['Gambiarra (3PA)','aplica uma Modificação (custo ≤2, sem consumir) num Equipamento em distância 1; ao fim da Cena ela encerra e o equip. acumula 2 PE. 3×/partida.'],un:[['Economia de Materiais (Passivo)','reduz em 1 o custo de fabricação de um tipo de equipamento/Modificação (mín 1). Pode obter +1×.'],['Forja de Guerra (Passivo)','pode Fabricar mesmo em alta tensão (combate, perseguição).'],['Forja Viva (Passivo)','não precisa mais de Kit de Ferramentas para Fabricar.']]},
+ quem_protege:{esp:['Duelo','Esforço','Mundo','Rastro','Reflexos','Saber'],ini:['Escudo Humano (Passivo)','quando uma Persona atrás de você na fila sofrer PE de Combate, reduza em ½ Carne. Para enquanto você estiver "No Chão".'],un:[['Aríete (5PA)','reduza sua Proteção a 0 e faça Teste de Combate contra alvo até distância 2; se reduzir a Proteção dele à metade ou menos, zere-a.'],['Armadura de Espinhos (Passivo)','ao sofrer dano corpo a corpo, cause dano no adversário = ½ Carne.'],['Repartir a Dor (Passivo)','após um aliado atrás de você sofrer dano, pode reduzi-lo pela metade e receber esse PE.']]},
+ quem_resolve:{esp:['Duelo','Emocional','Esforço','Reflexos','Saber','Social'],ini:['Dar uma Mãozinha (Passivo)','após uma Persona falhar, sofra 2 PE e gaste 1PA p/ rolar 1d6; com 5-6 a falha vira sucesso. Usos = Fôlego.'],un:[['Instrução Decisiva (3PA)','um aliado realiza na hora uma Ação/Habilidade de custo ≤4PA sem gastar os PA dela.'],['Pegar Emprestado (Passivo)','no começo da Partida, escolha uma Habilidade de aliado e use como sua até o fim.'],['Recuperar os Ânimos (Passivo)','quando aliado até distância 3 atingir o limite numa região, gaste 1PA p/ recuperar PE = ½ Determinação. 1×/Cena por aliado.']]},
+ quem_sabe:{esp:['Duelo','Engenhosidade','Místico','Mundo','Rastro','Saber'],ini:['Repertório de Conhecimento (Passivo)','após você ou aliado testar, gaste 1PA p/ somar ½ Mente a um dado rolado. Usos entre Descansos = Fôlego +1.'],un:[['Feedback Defensivo (2PA)','teste de Duelo; com sucesso aumenta a Proteção máx do aliado em ½ Mente até o fim da Cena. 1 Persona/Cena.'],['Plano de Contingência (Passivo)','antes de um teste, reduza a dificuldade; receba PE = dificuldade original (Regular 2, Aumentada 4).'],['Ponto Fraco (4PA)','disputa de Duelo com alvo até distância 4; vencendo, inflige Carne Fraca, Lentidão, Náusea ou No Chão.']]}};
+const GERAIS=[['Aprender com a Prática (Passivo)','obtenha uma Habilidade de uma Persona que esteve no seu grupo na última Missão.'],['Aprimoramento de Estresse (Passivo)','+4 no limite máximo de Estresse. Até 5× por Persona.'],['Aumento de Atributo (Passivo)','ganhe 3 pontos p/ distribuir nos Atributos (sem passar de 10). Pode obter +1×.'],['Cão Velho (Passivo)','imunidade a uma Mazela: Carne Fraca, Lentidão, Náusea ou Sem Fôlego. Pode obter +1×.'],['Peso Pesado (Passivo)','ao causar PE com ataque corpo a corpo, some ½ Carne à rolagem de dano.'],['Sabe-tudo (Passivo)','escolha um Conhecimento e ganhe especialidade; se já tiver, +1 nos testes dele. Até 3× no mesmo.']];
+const simples=['nome','jogador','papel','motivacao','evolucoes','carne','forca','fuga','determinacao','mente','protbonus','menosreg','mazoutras','descricao','notas'];
+simples.forEach(id=>{const el=$(id);if(!el)return;if(S[id]!=null)el.value=S[id];el.addEventListener('input',()=>{S[id]=el.value;save();calc();});});
+const num=id=>parseInt($(id).value)||0;
+let DERcor=0,DERvel=0;
+function calc(){const carne=num('carne'),forca=num('forca'),fuga=num('fuga'),det=num('determinacao'),mente=num('mente');
+  $('a_folego').textContent=flr((carne+det)/2);$('a_dano').textContent=flr((forca+fuga)/2);
+  $('a_protecao').textContent=flr((carne+fuga)/2)+(parseInt($('protbonus').value)||0);
+  DERcor=flr((det+mente)/2);DERvel=flr((fuga+det)/2);
+  $('a_coragem').value=(S.corOv==null?DERcor:S.corOv);$('a_velocidade').value=(S.velOv==null?DERvel:S.velOv);
+  const s=carne+forca+fuga+det+mente;$('attrsum').innerHTML='Distribuídos: <span class="'+(s===10?'badge':'warn')+'">'+s+'</span> / 10';
+  const p=ROLES[$('papel').value]||ROLES.quem_age;const rc=p.cor||'#5aa0d6';document.body.style.setProperty('--role',rc);$('limite').textContent=(p.lim==null?'?':p.lim+Math.max(carne,det));
+  const Hi=HAB[$('papel').value];$('habinicial').innerHTML=Hi?('<b style="color:'+rc+'">'+Hi.ini[0]+'</b><div style="font-size:12px;color:#b4ac98;line-height:1.25;margin-top:2px">'+Hi.ini[1]+'</div>'):p.hab;
+  const ps=$('papelsym');if(p.sym){ps.src=p.sym;ps.style.display='';ps.style.filter='drop-shadow(0 0 7px '+rc+'88) drop-shadow(0 2px 3px #000)';}else{ps.style.display='none';}
+  document.querySelectorAll('.prole').forEach(el=>el.classList.toggle('sel',el.dataset.r===$('papel').value));
+  renderPapelHabs();
+  const eb=S.espbonus||0;$('esptotal').textContent=3+flr(mente/2)+eb;const ebt=$('espbtxt');if(ebt)ebt.textContent=eb>0?(' +'+eb+' Quem Sabe'):'';$('invmax').textContent=5+Math.max(carne,forca);updInvUsed();updEsp();updDistr();}
+// retrato
+$('portrait').onclick=()=>$('pfile').click();
+if(S.portrait){$('portrait').style.backgroundImage='url('+S.portrait+')';$('portrait').textContent='';}
+$('pfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=220;const x=c.getContext('2d');const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,220,220);S.portrait=c.toDataURL('image/jpeg',.82);save();$('portrait').style.backgroundImage='url('+S.portrait+')';$('portrait').textContent='';};img.src=r.result;};r.readAsDataURL(f);};
+// estresse estágios (braços max2, pernas max1)
+const MAXST={bdir:1,besq:1,pdir:1,pesq:1};
+function render(k){const st=(S.estresse[k]&&S.estresse[k].stage)||0;
+  const prosOn=!!(S.pros&&S.pros[k]);const gone=st>=MAXST[k];
+  document.querySelectorAll('.limb[data-k="'+k+'"]').forEach(im=>im.style.opacity=(prosOn?0:(+im.dataset.st===st?1:0)));
+  const pl=document.querySelector('.pros[data-k="'+k+'"]');if(pl)pl.style.opacity=(prosOn&&!gone)?1:0;
+  const pb=document.querySelector('.prosbtn[data-k="'+k+'"]');if(pb)pb.classList.toggle('on',prosOn);
+  const rg=document.querySelector('.rg[data-k="'+k+'"]');if(!rg)return;rg.classList.toggle('s1',st===1&&MAXST[k]>1);rg.classList.toggle('s2',st>=MAXST[k]);
+  rg.classList.toggle('prosed',prosOn);
+  const lti=rg.querySelector('.limbtog img');if(lti)lti.src=prosOn?('it_pros_'+k+'.png'):('it_'+k+'.png');
+  const lt=rg.querySelector('.limbtog');if(lt)lt.className='limbtog'+(st===0?'':(st>=MAXST[k]?' gone':' partial'));}
+function cycle(k){S.estresse[k]=S.estresse[k]||{};S.estresse[k].stage=((S.estresse[k].stage||0)+1)%(MAXST[k]+1);save();render(k);}
+function updDistr(){let t=0;document.querySelectorAll('.rg .mx').forEach(m=>t+=parseInt(m.value)||0);$('distr').textContent=t;}
+const NOME={torso:'Torso',bdir:'Braço Direito',besq:'Braço Esquerdo',pdir:'Perna Direita',pesq:'Perna Esquerda'};
+document.querySelectorAll('.rg').forEach(rg=>{const k=rg.dataset.k,cur=rg.querySelector('.cur'),mx=rg.querySelector('.mx'),amp=rg.querySelector('[data-amp]');
+  S.estresse[k]=S.estresse[k]||{};if(S.estresse[k].m!=null)mx.value=S.estresse[k].m;if(S.estresse[k].c!=null)cur.textContent=S.estresse[k].c;
+  const stv=()=>{S.estresse[k].c=parseInt(cur.textContent)||0;S.estresse[k].m=parseInt(mx.value)||0;save();updDistr();};
+  rg.querySelector('[data-u]').onclick=()=>{const m=parseInt(mx.value)||0,c=parseInt(cur.textContent)||0;if(c<m){cur.textContent=c+1;stv();}};
+  rg.querySelector('[data-d]').onclick=()=>{const c=parseInt(cur.textContent)||0;if(c>0){cur.textContent=c-1;stv();}};
+  mx.oninput=()=>{let m=parseInt(mx.value)||0;if(S.pros&&S.pros[k]&&m>5){m=5;mx.value=5;}if((parseInt(cur.textContent)||0)>m)cur.textContent=m;stv();};
+  if(amp){amp.onclick=()=>cycle(k);render(k);}});
+// ---- Próteses ----
+const REGNOME={bdir:'Braço Direito',besq:'Braço Esquerdo',pdir:'Perna Direita',pesq:'Perna Esquerda'};
+function closePros(){$('prosmodal').classList.remove('on')}
+$('prosmodal').onclick=e=>{if(e.target.id==='prosmodal')closePros()};
+function usedPros(){return Object.values(S.pros||{}).filter(Boolean)}
+function syncRegion(k){const rg=document.querySelector('.rg[data-k="'+k+'"]');if(!rg)return;const mx=rg.querySelector('.mx'),cur=rg.querySelector('.cur');if(S.estresse[k]){if(S.estresse[k].m!=null)mx.value=S.estresse[k].m;if(S.estresse[k].c!=null)cur.textContent=S.estresse[k].c;}updDistr();}
+function installPros(k,name){S.pros[k]=name;S.estresse[k]=S.estresse[k]||{};S.estresse[k].stage=0;S.estresse[k].m=5;if((S.estresse[k].c||0)>5)S.estresse[k].c=5;save();syncRegion(k);render(k);}
+function openPros(k){const box=$('prosbox');const inst=S.pros&&S.pros[k];
+  let h='<button class="mclose">✕</button><h3 class="fmh">Prótese — '+REGNOME[k]+'</h3>';
+  if(inst)h+='<div class="prosinst">⚙ Instalada: <b>'+esc(inst)+'</b></div><button class="mbig" id="prosrem">✕ Remover prótese</button>';
+  h+='<button class="mbig" id="prosnew">⚙ Instalar prótese nova aqui</button>';
+  const opts=S.inv.map((it,i)=>({it,i})).filter(o=>o.it.pros&&o.it.n!==inst);
+  if(opts.length){h+='<div class="fmhint" style="margin-top:12px">Ou instalar uma do inventário:</div>';
+    h+=opts.map(o=>'<button class="fload prosopt" data-n="'+esc(o.it.n)+'">'+(o.it.img?'<img src="'+o.it.img+'" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:7px">':'⚙ ')+esc(o.it.n||'prótese')+'</button>').join('');}
+  h+='<div class="prosrules">• Suporta no máx. <b>5</b> de Estresse.<br>• Não cura com descanso/cura normal — só Kit de Reparos ou habilidade (ex.: “Ajudar os Necessitados”).<br>• Falhas Extremas em ataque acima de metade da Carne a destroem; a região não pode ser arriscada até ser trocada.</div>';
+  box.innerHTML=h;$('prosmodal').classList.add('on');box.querySelector('.mclose').onclick=closePros;
+  const rem=$('prosrem');if(rem)rem.onclick=()=>{delete S.pros[k];save();render(k);closePros();};
+  $('prosnew').onclick=()=>{S.inv.push({n:'Prótese',t:3,eq:false,ef:'Estr 5 · Ocupa o lugar de uma Região; pode ser arriscada normalmente.',img:'',dm:5,dc:5,pros:true});installPros(k,'Prótese');rInv();updInvUsed();closePros();};
+  box.querySelectorAll('.prosopt').forEach(b=>b.onclick=()=>{installPros(k,b.dataset.n);closePros();});}
+document.querySelectorAll('.prosbtn').forEach(b=>b.onclick=()=>openPros(b.dataset.k));
+function renderFoa(){document.querySelectorAll('#foabx img').forEach((b,i)=>b.classList.toggle('on',i<S.foa));}
+$('foabx').querySelectorAll('img').forEach((b,i)=>b.onclick=()=>{S.foa=(S.foa===i+1)?i:i+1;save();renderFoa();});renderFoa();
+// pontos de ação (recurso)
+S.pa=S.pa||{c:5,m:5};const paC=$('pa_c'),paM=$('pa_m');paC.textContent=S.pa.c;paM.value=S.pa.m;
+function paSave(){S.pa.c=parseInt(paC.textContent)||0;S.pa.m=parseInt(paM.value)||0;save();renderPips();}
+function renderPips(){const p=$('papips');if(!p)return;const m=parseInt(paM.value)||0,c=parseInt(paC.textContent)||0;let h='';for(let i=0;i<m;i++)h+='<button class="pip'+(i<c?' on':'')+'" data-i="'+i+'" aria-label="PA"></button>';p.innerHTML=h;p.querySelectorAll('.pip').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,cur=parseInt(paC.textContent)||0;paC.textContent=(i+1===cur)?i:(i+1);paSave();});}
+renderPips();
+$('pa_u').onclick=()=>{if((parseInt(paC.textContent)||0)<(parseInt(paM.value)||0)){paC.textContent=(parseInt(paC.textContent)||0)+1;paSave();}};
+$('pa_d').onclick=()=>{if((parseInt(paC.textContent)||0)>0){paC.textContent=(parseInt(paC.textContent)||0)-1;paSave();}};
+paM.oninput=()=>{if((parseInt(paC.textContent)||0)>(parseInt(paM.value)||0))paC.textContent=paM.value;paSave();};
+// zona de acerto
+const ZONA={reduzida:['1','2–9','10–19','20'],normal:['1','2–12','13–19','20'],aumentada:['1','2–15','16–19','20']};
+const ZROWS=['Falha Extrema','Falha Regular','Sucesso Regular','Sucesso Extremo'];
+function renderZona(){$('ztab').innerHTML=ZROWS.map((r,i)=>'<tr><td>'+r+'</td><td>'+ZONA[S.zona][i]+'</td></tr>').join('');document.querySelectorAll('#zona .zb').forEach(b=>b.classList.toggle('on',b.dataset.z===S.zona));}
+document.querySelectorAll('#zona .zb').forEach(b=>b.onclick=()=>{S.zona=b.dataset.z;save();renderZona();});renderZona();
+// tabs
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$('tab-'+b.dataset.t).classList.add('on');});
+// conhecimentos
+const CONH=[
+['duelo','Duelo','#d75aa0','Situações de confronto: analisar adversários, procurar fraquezas ou terrenos vantajosos.'],
+['emocional','Emocional','#d7418f','Situações emocionais: controlar suas emoções, manipulá-las ou manter a calma.'],
+['bandidagem','Engenhosidade','#8a6ad7','Situações cuidadosas: ações furtivas, desarmar uma bomba ou fazer trabalhos manuais.'],
+['esforco','Esforço','#d7463e','Situações exaustivas: exercícios físicos, resistir a efeitos nocivos ou levantar pesos.'],
+['mistico','Místico','#5a9fd7','Situações sobrenaturais: analisar fenômenos misteriosos, estudar temas paranormais ou interagir com o que está além da compreensão.'],
+['mundo','Mundo','#4caf6a','Situações de sobrevivência: domar animais, lidar com o ambiente ou identificar plantas venenosas.'],
+['rastro','Rastro','#3fc2a0','Situações atenciosas: captar diferentes sentidos, encontrar o que procura ou perceber detalhes ocultos ao redor.'],
+['reflexos','Reflexos','#6ab0d7','Situações ágeis: acrobacias, se esquivar de algo ou testar sua velocidade de reação.'],
+['saber','Saber','#45c255','Situações de aprendizado: lembrar de algo, aprender um novo tema ou realizar estudos.'],
+['social','Social','#e0c24a','Situações sociais: convencer alguém, influenciar emoções alheias ou manipular como lhe enxergam.']];
+function updEsp(){$('espcount').textContent=CONH.filter(([k])=>S.conh[k]).length;}
+CONH.forEach(([k,nm,col,desc])=>{const d=document.createElement('div');d.className='con'+(S.conh[k]?' esp':'');
+  d.innerHTML='<div class="conhead"><img class="cicon" src="con_'+k+'.png" alt=""><button class="ck">✓</button><span class="nm" style="color:'+col+'">'+nm+'</span><span class="b2">+'+(S.conh[k]?2:0)+'</span></div><div class="condesc">'+desc+'</div>';
+  const b2=d.querySelector('.b2');
+  const paint=()=>{const on=!!S.conh[k];d.style.borderColor=on?col:'';d.style.background=on?(col+'1f'):'';d.querySelector('.ck').style.cssText=on?('background:'+col+';border-color:'+col+';color:#0a0a0a'):'';b2.style.color=on?col:'';};
+  paint();
+  d.querySelector('.ck').onclick=()=>{S.conh[k]=!S.conh[k];d.classList.toggle('esp',S.conh[k]);b2.textContent='+'+(S.conh[k]?2:0);paint();save();updEsp();};
+  $('conlist').appendChild(d);});
+if($('espminus'))$('espminus').onclick=()=>{S.espbonus=Math.max(0,(S.espbonus||0)-1);save();calc();};
+if($('espplus'))$('espplus').onclick=()=>{S.espbonus=(S.espbonus||0)+1;save();calc();};
+// listas
+function esc(s){return(s||'').replace(/"/g,'&quot;')}
+function rHab(){const c=$('habil');c.innerHTML='';S.habil.forEach((h,i)=>{const r=document.createElement('div');r.className='habcard';
+  r.innerHTML='<div class="habtop"><input class="habn" placeholder="nome" value="'+esc(h.n)+'"><button class="x">✕</button></div><textarea class="habe" placeholder="efeito">'+esc(h.e)+'</textarea>';
+  const a=r.querySelector('.habn'),b=r.querySelector('.habe');
+  a.oninput=()=>{S.habil[i].n=a.value;save()};b.oninput=()=>{S.habil[i].e=b.value;save()};
+  r.querySelector('.x').onclick=()=>{S.habil.splice(i,1);save();rHab()};c.appendChild(r)})}
+const ALLHAB={};ROLE_ORDER.forEach(id=>HAB[id].un.forEach(([n,d])=>ALLHAB[n]=d));GERAIS.forEach(([n,d])=>ALLHAB[n]=d);
+function buildHabPicker(){const s=$('habpick');if(!s)return;let o='<option value="">+ adicionar habilidade…</option>';
+  ROLE_ORDER.forEach(id=>{o+='<optgroup label="'+ROLES[id].nome+'">'+HAB[id].un.map(([n])=>'<option>'+n+'</option>').join('')+'</optgroup>';});
+  o+='<optgroup label="Gerais (qualquer Papel)">'+GERAIS.map(([n])=>'<option>'+n+'</option>').join('')+'</optgroup>';
+  o+='<optgroup label="·"><option value="__c">✎ digitar à mão</option></optgroup>';
+  s.innerHTML=o;s.onchange=()=>{const v=s.value;if(!v)return;S.habil.push(v==='__c'?{n:'',e:''}:{n:v,e:ALLHAB[v]||''});s.value='';save();rHab();};}
+function updInvUsed(){let u=0;S.inv.forEach(it=>{if(!it.eq)u+=parseInt(it.t)||0});$('invused').textContent=u}
+function rInv(){const c=$('inv');c.innerHTML='';S.inv.forEach((it,i)=>{const dm=parseInt(it.dm)||0;const dc=(it.dc==null?dm:parseInt(it.dc)||0);const broken=dm>0&&dc<=0;const r=document.createElement('div');r.className='invcard'+(it.eq?' eqp':'')+(broken?' broken':'');
+  r.innerHTML='<div class="invtop">'
+    +'<div class="invimg"'+(it.img?' style="background-image:url('+it.img+')"':'')+'>'+(it.img?'':'img')+'</div>'
+    +'<input class="invn" placeholder="item" value="'+esc(it.n)+'">'
+    +'<input class="invt" type="number" title="espaços" value="'+(it.t||'')+'">'
+    +(it.pros?'<span class="invprosb" title="prótese — ocupa uma Região, Estr 5">⚙</span>':'')
+    +'<label class="inveq" title="Carregado (não ocupa espaço)"><input type="checkbox" '+(it.eq?'checked':'')+'>C</label>'
+    +'<button class="x">✕</button></div>'
+    +'<textarea class="invef" placeholder="efeito / anotação (opcional)">'+esc(it.ef||'')+'</textarea>'
+    +'<div class="invdur"><span class="dlb">⛨ Durab</span>'
+      +'<input class="invdm" type="number" min="0" title="durabilidade máxima (0 = sem)" value="'+(dm||'')+'">'
+      +(dm>0?('<div class="dctl"><button class="dmin">–</button><div class="dbar"><i style="width:'+(dc/dm*100)+'%"></i></div><span class="dcur">'+dc+'</span><button class="dplus">+</button></div>'+(broken?'<span class="brk">QUEBRADO</span>':'')):'')
+    +'</div>'
+    +'<input type="file" accept="image/*" class="invfile" style="display:none">';
+  const img=r.querySelector('.invimg'),file=r.querySelector('.invfile'),nm=r.querySelector('.invn'),tt=r.querySelector('.invt'),cb=r.querySelector('input[type=checkbox]'),ef=r.querySelector('.invef'),dmi=r.querySelector('.invdm');
+  nm.oninput=()=>{S.inv[i].n=nm.value;save()};tt.oninput=()=>{S.inv[i].t=tt.value;save();updInvUsed()};
+  cb.onchange=()=>{S.inv[i].eq=cb.checked;r.classList.toggle('eqp',cb.checked);save();updInvUsed()};
+  ef.oninput=()=>{S.inv[i].ef=ef.value;save()};
+  dmi.onchange=()=>{const v=Math.max(0,parseInt(dmi.value)||0);S.inv[i].dm=v;if(v>0){if(S.inv[i].dc==null||S.inv[i].dc>v)S.inv[i].dc=v;}else{S.inv[i].dc=null;}save();rInv();};
+  const dmin=r.querySelector('.dmin'),dplus=r.querySelector('.dplus');
+  if(dmin)dmin.onclick=()=>{const mx=parseInt(S.inv[i].dm)||0;if(mx<=0)return;const cur=(S.inv[i].dc==null?mx:S.inv[i].dc);S.inv[i].dc=Math.max(0,cur-1);save();rInv();};
+  if(dplus)dplus.onclick=()=>{const mx=parseInt(S.inv[i].dm)||0;if(mx<=0)return;const cur=(S.inv[i].dc==null?mx:S.inv[i].dc);S.inv[i].dc=Math.min(mx,cur+1);save();rInv();};
+  img.onclick=()=>file.click();
+  file.onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=90;const x=cv.getContext('2d');const s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,90,90);S.inv[i].img=cv.toDataURL('image/jpeg',.8);save();rInv()};im.src=rd.result};rd.readAsDataURL(f)};
+  r.querySelector('.x').onclick=()=>{S.inv.splice(i,1);save();rInv();updInvUsed()};c.appendChild(r)});renderGrid();}
+$('additem').onclick=()=>{S.inv.push({n:'',t:1,eq:false,ef:'',img:''});save();rInv();updInvUsed()};
+function renderGrid(){const g=$('invgrid');if(!g)return;let h='';
+  S.inv.forEach((it,i)=>{const dm=parseInt(it.dm)||0;const dc=(it.dc==null?dm:parseInt(it.dc)||0);const broken=dm>0&&dc<=0;
+    const cls='gslot fill'+(it.eq?' eqp':'')+(broken?' broken':'');const bg=it.img?' style="background-image:url('+it.img+')"':'';
+    let badges='';if(it.pros)badges+='<span class="gb gbp" title="prótese">⚙</span>';if(it.eq)badges+='<span class="gb gbe" title="carregado">C</span>';
+    const inner=(badges?'<span class="gbadges">'+badges+'</span>':'')+(it.img?'':'<span class="gph">'+esc(it.n||'item')+'</span>')+(it.t?'<span class="gqt" title="espaços">'+it.t+'</span>':'')+(dm>0?'<span class="gdur"><i style="width:'+(dc/dm*100)+'%"></i></span>':'')+(broken?'<span class="gbrk">✕</span>':'');
+    h+='<div class="gcell" data-i="'+i+'" title="'+esc(it.n||'item')+'"><div class="'+cls+'"'+bg+'>'+inner+'</div><div class="gname">'+esc(it.n||'item')+'</div></div>';});
+  const n=S.inv.length,target=Math.max(12,Math.ceil((n+1)/4)*4);for(let k=n;k<target;k++)h+=(k===n?'<div class="gcell gadd"><div class="gslot gaddslot" title="adicionar item">+</div></div>':'<div class="gcell empty"><div class="gslot empty"></div></div>');
+  g.innerHTML=h;g.querySelectorAll('.gcell[data-i]').forEach(s=>s.onclick=()=>openInspect(+s.dataset.i));
+  const add=g.querySelector('.gadd');if(add)add.onclick=()=>{S.inv.push({n:'',t:''});save();rInv();renderGrid();openInspect(S.inv.length-1);};}
+function closeInspect(){$('invmodal').classList.remove('on');}
+function openInspect(i){const it=S.inv[i];if(!it)return;const dm=parseInt(it.dm)||0;const dc=(it.dc==null?dm:parseInt(it.dc)||0);const broken=dm>0&&dc<=0;const box=$('invmbox');
+  box.innerHTML='<button class="mclose">✕</button>'
+    +'<div class="mimg" id="miimg"'+(it.img?' style="background-image:url('+it.img+')"':'')+'>'+(it.img?'':'sem<br>imagem')+'</div>'
+    +'<input type="file" accept="image/*" id="mifile" style="display:none">'
+    +'<label class="ml">Nome</label><input id="min" value="'+esc(it.n||'')+'">'
+    +'<div class="mrow"><div style="flex:1"><label class="ml">Espaços</label><input id="mit" type="number" value="'+(it.t||'')+'"></div>'
+    +'<div><label class="ml">Carregado</label><input id="mieq" type="checkbox" '+(it.eq?'checked':'')+' style="width:auto"></div></div>'
+    +'<label class="ml">Durabilidade</label><div class="mrow"><input id="midm" type="number" min="0" value="'+(dm||'')+'" style="width:50px" title="máx">'
+    +(dm>0?('<button class="dmin" id="midmin" style="width:26px">–</button><div style="flex:1;height:8px;background:#1a1613;border:1px solid var(--line)"><i style="display:block;height:100%;width:'+(dc/dm*100)+'%;background:'+(broken?'var(--gore2)':'linear-gradient(90deg,#8a9b6a,#b9c98a)')+'"></i></div><span style="font-family:VT323;font-size:18px;min-width:16px;text-align:center;color:'+(broken?'var(--gore2)':'#b9c98a')+'">'+dc+'</span><button class="dplus" id="midplus" style="width:26px">+</button>'):'<span style="color:var(--dim);font-size:13px">0 = sem durabilidade</span>')
+    +'</div>'+(broken?'<div class="mbrk">⚠ QUEBRADO</div>':'')
+    +'<label class="mlchk"><input id="mipros" type="checkbox" '+(it.pros?'checked':'')+'> ⚙ É prótese (ocupa uma Região do corpo)</label>'
+    +'<label class="ml">Efeito / anotação</label><textarea id="mief" style="min-height:60px">'+esc(it.ef||'')+'</textarea>'
+    +'<button class="mdel" id="midel">✕ Remover item</button>';
+  $('invmodal').classList.add('on');
+  const rf=()=>{rInv();updInvUsed();openInspect(i);};
+  box.querySelector('.mclose').onclick=closeInspect;
+  $('min').oninput=()=>{S.inv[i].n=$('min').value;save();rInv();};
+  $('mit').oninput=()=>{S.inv[i].t=$('mit').value;save();rInv();updInvUsed();};
+  $('mieq').onchange=()=>{S.inv[i].eq=$('mieq').checked;save();rInv();updInvUsed();};
+  $('mipros').onchange=()=>{S.inv[i].pros=$('mipros').checked;save();};
+  $('midm').onchange=()=>{const v=Math.max(0,parseInt($('midm').value)||0);S.inv[i].dm=v;if(v>0){if(S.inv[i].dc==null||S.inv[i].dc>v)S.inv[i].dc=v;}else S.inv[i].dc=null;save();rf();};
+  const mn=box.querySelector('#midmin'),mp=box.querySelector('#midplus');
+  if(mn)mn.onclick=()=>{const mx=parseInt(S.inv[i].dm)||0;if(mx<=0)return;const c=(S.inv[i].dc==null?mx:S.inv[i].dc);S.inv[i].dc=Math.max(0,c-1);save();rf();};
+  if(mp)mp.onclick=()=>{const mx=parseInt(S.inv[i].dm)||0;if(mx<=0)return;const c=(S.inv[i].dc==null?mx:S.inv[i].dc);S.inv[i].dc=Math.min(mx,c+1);save();rf();};
+  $('mief').oninput=()=>{S.inv[i].ef=$('mief').value;save();rInv();};
+  $('miimg').onclick=()=>$('mifile').click();
+  $('mifile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=90;const x=cv.getContext('2d');const s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,90,90);S.inv[i].img=cv.toDataURL('image/jpeg',.8);save();rf();};im.src=rd.result};rd.readAsDataURL(f)};
+  $('midel').onclick=()=>{S.inv.splice(i,1);save();rInv();updInvUsed();closeInspect();};}
+$('invmodal').onclick=e=>{if(e.target.id==='invmodal')closeInspect();};
+const IVKEY='oblivio-invview';
+$('vlist').onclick=()=>{$('inv').style.display='';$('invgrid').style.display='none';$('vlist').classList.add('on');$('vgrid').classList.remove('on');localStorage.setItem(IVKEY,'list');};
+$('vgrid').onclick=()=>{$('inv').style.display='none';$('invgrid').style.display='grid';$('vgrid').classList.add('on');$('vlist').classList.remove('on');renderGrid();localStorage.setItem(IVKEY,'grid');};
+if(localStorage.getItem(IVKEY)==='grid')$('vgrid').onclick();
+// fardos / mazelas
+const FARDOS=[['colapso','1 · Colapso','Teste de Esforço. Se falhar, a Persona morre imediatamente.'],['deterioracao','2 · Deterioração','Um Atributo é reduzido permanentemente em 1d4 (mín 0; o máximo dele passa a ser 9). Role 1d6 p/ o atributo: 1 Carne, 2 Força, 3 Prontidão, 4 Mente, 5 Determinação, 6 role de novo.'],['fraqueza','3 · Fraqueza','Ataques bem-sucedidos causam um dado adicional de dano na Persona.'],['guilhotina','4 · Guilhotina','Perde um braço ou perna (inclusive Próteses). Role 1d4: 1 Braço Esq., 2 Braço Dir., 3 Perna Esq., 4 Perna Dir. (role de novo se não tiver a região).'],['reducao','5 · Redução','Limite máximo de Estresse reduzido em 1 ponto.'],['temor','6 · Temor','Dobra a perda de Coragem; Testes de Emocional p/ evitar perda de Coragem com Dificuldade Aumentada.']];
+FARDOS.forEach(([k,t,desc])=>{const d=document.createElement('details');if(S.fardos[k])d.setAttribute('data-on','');
+  d.innerHTML='<summary><span class="mk"></span><img class="mzic" src="far_'+k+'.png" alt=""><span class="nm">'+t+'</span><span class="ar">▾</span></summary><div class="body-t">'+desc+'</div>';
+  d.querySelector('.mk').onclick=e=>{e.preventDefault();e.stopPropagation();S.fardos[k]=!S.fardos[k];S.fardos[k]?d.setAttribute('data-on',''):d.removeAttribute('data-on');save();};$('fardos').appendChild(d);});
+function renderMaz(){MAZELAS.forEach(([k,nm,desc])=>{const r=document.createElement('div');r.className='mzrow'+(S.maz[k]?' on':'');r.innerHTML='<div class="mzhead"><img class="mzic" src="maz_'+k+'.png" alt=""><button class="ck"></button><span class="nm">'+nm+'</span></div><div class="mzdesc">'+desc+'</div>';r.querySelector('.ck').onclick=()=>{S.maz[k]=!S.maz[k];r.classList.toggle('on',S.maz[k]);save();};$('mazbox').appendChild(r);});}
+// aba Papéis + motivações
+$('motivlist').innerHTML=MOTIV.map(m=>'<option value="'+m[0]+'">').join('');
+const EQUIP=[
+['Consumíveis · Bombas',[['Bomba Atordoante',1,'1 uso (1PA) · Alc 3','Alvo no alcance disputa Reflexos; o perdedor fica "Sem Reação".'],['Bomba de Estalo',1,'1 uso (1PA) · 2d4 PE · Alc 3','Reflexos; perdedor sofre 2d4 PE e fica "No Chão".'],['Bomba de Fumaça',1,'1 uso (1PA) · Alc 3','Reduz dificuldade p/ se esconder na área; aumenta p/ achar alvos nela. Dura 1d4 rodadas.'],['Bomba Incendiária',1,'1 uso (1PA) · 1d8 PE · Alc 3','Reflexos; perdedor sofre 1d8 PE e fica "Pegando Fogo".']]],
+['Consumíveis · Luz',[['Combustível',1,'1 uso (2PA)','Alimenta uma Fonte de Luz p/ continuar acesa.'],['Fogueira',3,'1 uso','Necessária p/ Cenas de Descanso (locais escuros ou seguros).'],['Fonte de Luz',1,'—','Ilumina 1 Cena / 6 rodadas. Começa apagada; precisa de Combustível.']]],
+['Consumíveis · Utilidades',[['Estimulante',1,'1 uso (1PA)','Confere 1 ponto de Coragem a uma Persona.'],['Kit de Ferramentas',4,'5 usos (2PA)','+5 PE a um Durável (1 uso) · −1 Falha Extrema de Prótese (2 usos). Necessário p/ Fabricar.'],['Kit de Primeiros Socorros',2,'5 usos (2PA)','Remove Ferida ou Náusea (1 uso) · +10 PE (3 usos).'],['Munição',2,'5 usos (2PA)','Recarrega uma Arma de Projétil.'],['Ração',2,'1 uso (2PA)','Recupera 5 PE de uma Persona.'],['Recurso',1,'—','Matéria-prima p/ fabricar equipamentos.'],['Utensílio',2,'5 usos (1PA)','Tipo definido por Quem Narra (Binóculo, Corda, Mapa...). Reduz dificuldade de Testes de Conhecimento.']]],
+['Armas Leves',[['Arremessável',1,'Estr 2 · 1d4 PE · Alc 1/3','Estocar (1) ou Arremessar (3; fica indisponível, recupera com "Pegar"; dobra Bônus de Dano ao arremessar).'],['Arma Pequena de Projétil',1,'Estr 3 · 1d6 PE · Alc 3','Recarga 2PA a cada 3 ataques · Tiro Certeiro (Mirar dobra dados) · Saque Rápido (+½ Prontidão).'],['Arma de Taco',2,'Estr 4 · 1d4 PE · Alc 1','Apagar as Luzes: após Sucesso Extremo, alvo testa Reflexos ou fica "Sem Reação".'],['Lâmina Curta',2,'Estr 3 · 1d4 PE · Alc 1','Corte Relâmpago: sofra até ½ Prontidão de PE na região p/ rolar dados adicionais iguais.'],['Lâmina de Guerra',3,'Estr 4 · 2d4 PE · Alc 2','Ataque Carregado (4PA): próximo golpe causa 2d4+8 PE.']]],
+['Armas Médias (Força ≥6 · arriscar ≥2 regiões)',[['Arma de Corda',3,'Estr 5 · 1d6 PE · Alc 3','Fisgar: disputa Esforço; vencendo puxa o alvo 1 Casa + "Sem Fôlego"; perdendo, perde a arma.'],['Arma Média de Projétil',2,'Estr 6 · 1d10 PE · Alc 4','Recarga 2PA a cada 2 ataques · Tiro Certeiro · Dedo no Gatilho (1 Teste contra 2 alvos).'],['Lâmina Longa',4,'Estr 7 · 1d10 PE · Alc 3','Destruir Barreiras: −1 Proteção máx do alvo por Sucesso Extremo.']]],
+['Armas Pesadas (Força e Carne ≥7 · arriscar ≥3 regiões)',[['Arma Grande de Projétil',5,'Estr 8 · 2d10 PE · Alc 5','Recarga 2PA a cada ataque · Tiro Certeiro · Calibre Pesado: alvo testa ou fica "Ferida".'],['Arma Grande de Haste',4,'Estr 8 · 1d12 PE · Alc 4','Tudo que Vai, Volta: após o dano, gaste 1PA p/ +1d6 PE.']]],
+['Proteções Leves',[['Escudo Leve',2,'Estr 4 · Prot +1','Manter a Guarda (cai ao atingir o limite) · Prontidão (2PA dobra o bônus; Estresse vai pro escudo).'],['Vestimenta Leve',1,'Estr 6 · Prot +1','Só 1 Vestimenta carregada por vez.']]],
+['Proteções Médias (Carne ≥6)',[['Escudo Médio',3,'Estr 6 · Prot +2','Manter a Guarda · Prontidão (2PA dobra o bônus).'],['Vestimenta Média',2,'Estr 8 · Prot +2','Só 1 Vestimenta carregada por vez.']]],
+['Proteções Pesadas (Carne e Força ≥7)',[['Escudo Pesado',4,'Estr 8 · Prot +3','Manter a Guarda · Prontidão (2PA dobra o bônus).'],['Vestimenta Pesada',3,'Estr 10 · Prot +3','Só 1 Vestimenta carregada por vez.']]],
+['Utilidades (Durável)',[['Prótese',3,'Estr 5','Ocupa o lugar de uma Região; pode ser arriscada normalmente.']]]];
+const MODS=[['Bandoleira','Todos exc. Vestimentas · 2 Rec','Conta como Carregado mesmo sem região livre.'],['Empunhadura','Armas · 3 Rec','Após um Teste de Combate, re-rola 1 dado à escolha e mantém o melhor.'],['Mortal','Armas · 3 Rec','+1d6 ao Bônus de Dano da arma.'],['Vida Longa','Consumíveis exc. Bombas · 2 Rec','+1 no Número de Usos.'],['Contrapeso','Duráveis Médios/Pesados · 3 Rec','−1 (mín 1) nas regiões mínimas do Manuseio.'],['Radiante','Duráveis · 2 Rec','Ganha também os efeitos de Fonte de Luz.'],['Amarra','Escudos · 3 Rec','Amarra o escudo numa região (que carrega +1 equip.; não cai).'],['Bélica','Escudos · 2 Rec','O escudo também vira Arma (Bônus de Dano 1d6).'],['Espaçosa','Vestimentas · 3 Rec','+2 Espaços de Inventário enquanto carregada.'],['Versátil','Vestimentas · 2 Rec','Escolha 1 Conhecimento; reduz a dificuldade dos testes dele.']];
+const EQICON={'Bomba Atordoante':'eq_bomba_atordoante.png','Bomba de Estalo':'eq_bomba_estalo.png','Bomba de Fumaça':'eq_bomba_fumaca.png','Bomba Incendiária':'eq_bomba_incendiaria.png','Combustível':'eq_combustivel.png','Fogueira':'eq_fogueira.png','Fonte de Luz':'eq_fonte_luz.png','Estimulante':'eq_estimulante.png','Kit de Ferramentas':'eq_kit_ferramentas.png','Kit de Primeiros Socorros':'eq_kit_socorros.png','Munição':'eq_municao.png','Ração':'eq_racao.png','Recurso':'eq_recurso.png','Utensílio':'eq_utensilio.png','Arremessável':'eq_arremessavel.png','Arma Pequena de Projétil':'eq_arma_peq_proj.png','Arma de Taco':'eq_arma_taco.png','Lâmina Curta':'eq_lamina_curta.png','Lâmina de Guerra':'eq_lamina_guerra.png','Arma de Corda':'eq_arma_corda.png','Arma Média de Projétil':'eq_arma_media_proj.png','Lâmina Longa':'eq_lamina_longa.png','Arma Grande de Projétil':'eq_arma_grande_proj.png','Arma Grande de Haste':'eq_arma_grande_haste.png','Escudo Leve':'eq_escudo_leve.png','Vestimenta Leve':'eq_vestimenta_leve.png','Escudo Médio':'eq_escudo_medio.png','Vestimenta Média':'eq_vestimenta_media.png','Escudo Pesado':'eq_escudo_pesado.png','Vestimenta Pesada':'eq_vestimenta_pesada.png','Prótese':'eq_protese.png','Bandoleira':'eq_bandoleira.png','Empunhadura':'eq_empunhadura.png','Mortal':'eq_mortal.png','Vida Longa':'eq_vida_longa.png','Contrapeso':'eq_contrapeso.png','Radiante':'eq_radiante.png','Amarra':'eq_amarra.png','Bélica':'eq_belica.png','Espaçosa':'eq_espacosa.png','Versátil':'eq_versatil.png'};
+function renderCatalog(){const c=$('catalog');if(!c)return;let h='';
+  EQUIP.forEach(([grp,items])=>{h+='<div class="eqgrp">'+grp+'</div>';items.forEach(([n,esp,st,ef])=>{const ic=EQICON[n]||'';const dm=(st.match(/Estr\s*(\d+)/i)||[])[1]||0;const ispros=/pr\u00f3tese/i.test(n)?1:0;h+='<div class="eqrow">'+(ic?'<img class="eqic" src="'+ic+'" alt="">':'')+'<button class="eqadd" data-n="'+n+'" data-e="'+esp+'" data-ef="'+esc(st+' · '+ef)+'" data-ic="'+ic+'" data-dur="'+dm+'" data-pros="'+ispros+'">+</button><div class="eqinfo"><div class="eqn">'+n+' <span class="eqsp">('+esp+' esp)</span></div><div class="eqst">'+st+'</div><div class="eqef">'+ef+'</div></div></div>';});});
+  h+='<div class="eqgrp">Modificações · +1 esp cada (limite: Consum. 1 · Leves 2 · Médios 3 · Pesados 4)</div>';
+  MODS.forEach(([n,t,ef])=>{const ic=EQICON[n]||'';h+='<div class="eqmodrow">'+(ic?'<img class="eqic" src="'+ic+'" alt="">':'')+'<div class="eqmod"><b>'+n+'</b> <span style="color:var(--dim)">('+t+')</span> — '+ef+'</div></div>';});
+  c.innerHTML=h;
+  c.querySelectorAll('.eqadd').forEach(b=>b.onclick=()=>{const dm=parseInt(b.dataset.dur)||0;S.inv.push({n:b.dataset.n,t:parseInt(b.dataset.e)||1,eq:false,ef:b.dataset.ef||'',img:b.dataset.ic||'',dm:dm,dc:dm||null,pros:!!parseInt(b.dataset.pros)});save();rInv();updInvUsed();});}
+const ACOES=[['Acalmar (4PA)','sob "Pavor", teste de Emocional pra se acalmar; sem a mazela, teste de Social pra acalmar aliados.'],['Acelerar (4PA)','dobra sua Velocidade até o fim do próximo turno.'],['Ajudar (1PA)','+1 num dado de um aliado (fora do turno, após a rolagem; acumulável).'],['Analisar (2PA)','teste de Duelo (dif. pelo Nível de Ameaça); sucesso deixa o alvo "Analisado" (depois vira 1 Falha Reg. em Sucesso Reg. contra ele).'],['Atacar (2PA)','realiza um Teste de Combate pra ferir um alvo.'],['Ataque Conjunto (2PA+4PA)','cada um gasta 2PA pra preparar; na rodada seguinte, 4PA pra executar. +1 nos dados por preparador; somam a Dor ao zerar a Proteção.'],['Comandar (1PA)','manda sua Companhia fazer um Teste ou Ação de até 2PA.'],['Distrair (2PA)','disputa de Social (dif. pelo Nível de Ameaça); vencendo, testes do alvo contra você ficam Reduzidos e contra outros Aumentados.'],['Encurtar Distância (3PA)','disputa de Esforço; vencendo, empurra o alvo pra Casa vazia mais à frente da fileira dele.'],['Escapar (2 ou 5PA)','Teste Complexo pra fugir; com 5PA pode dobrar os sucessos.'],['Esconder (2PA)','teste de Engenhosidade; escondido não pode ser alvo. Agir revela; achar exige Rastro.'],['Esquivar (2PA)','teste de Reflexos (dif. pelo Grau da Ameaça); sucesso evita o dano. Fora do turno.'],['Fabricar (5PA)','teste de Engenhosidade (momento tranquilo); gasta Recursos pra criar item/Modificação. Exige Kit de Ferramentas.'],['Mirar (5PA)','Teste de Combate dobrando os sucessos, mas com Dificuldade Aumentada.'],['Mover (2PA)','move Casas = Velocidade. Deitar/levantar conta; remove "No Chão" (sem mover).'],['Pegar (2PA)','guarda/saca um Equipamento (Carregado↔Guardado) ou troca com adjacente.'],['Preparar (3PA)','deixa uma ação pronta por um gatilho; ao disparar, gasta 1PA. Perde-se se não ocorrer até o próximo turno.'],['Vasculhar (3PA)','teste de Rastro; sucesso acha 1d4 Recursos. 1×/Cena por Jogador.']];
+function renderAcoes(){const c=$('acoes');if(!c)return;c.innerHTML='<div class="acrow" style="color:var(--dim)">5 PA por turno (recupera no início). Não acumula &gt;5; nada 2× no mesmo turno. Só gastam PA em Combate/Tensão.</div>'+ACOES.map(([n,d])=>'<div class="acrow"><b>'+n+'</b> — '+d+'</div>').join('');}
+const MAZELAS=[['carnefraca','Carne Fraca','Na próxima vez que sofrer dano, dobra o valor. Remove: automático após sofrer dano.'],['ferida','Ferida','Ao fim de cada turno/Cena, sofre 3 PE por Ferida acumulada (empilha). Remove: Kit de Primeiros Socorros (2PA).'],['fome','Fome','Recupera só metade do Estresse, exceto por alimentos. Remove: comer um alimento.'],['juramorte','Jura de Morte','Combate contra você fica mais fácil; inimigos são obrigados a te atacar. Remove: Escapar/Esconder com sucesso, ou derrotar o responsável.'],['lentidao','Lentidão','Prontidão pela metade (mín 1); Escapar/Esquivar mais difíceis. Remove: após Cena de Descanso.'],['nausea','Náusea','Testes físicos e de Combate mais difíceis; não gasta PA fora do turno. Remove: Esforço (2PA) ou Kit de Primeiros Socorros.'],['nochao','No Chão','Combate contra você mais fácil; seus Testes de Combate mais difíceis. Remove: Mover (2PA).'],['noescuro','No Escuro','Todos os testes mais difíceis e ganha "Pavor". Remove: acender uma Fonte de Luz.'],['pavor','Pavor','−3 PA; testes contra a origem do Pavor mais difíceis. Remove: Acalmar com sucesso.'],['pegandofogo','Pegando Fogo','2 PE ao adquirir + ganha "Ferida"; mais 2 PE ao fim de cada turno. Remove: 2PA pra apagar as chamas.'],['semfolego','Sem Fôlego','Custo de todas as ações +1 PA; não pode se mover. Remove: Esforço (2PA) com sucesso.'],['semreacao','Sem Reação','Proteção zerada; não gasta PA no próximo turno e falha testes que faria. Remove: ao fim do próximo turno.']];
+function renderPapelHabs(){const id=$('papel').value,Hb=HAB[id],c=$('papelhabs');if(!c)return;c.innerHTML='';if(!Hb)return;
+  Hb.un.forEach(([n,desc])=>{const r=document.createElement('div');r.className='phsel'+(S.habsel[n]?' on':'');
+    r.innerHTML='<div class="phhead"><button class="ck">✓</button><span class="nm">'+n+'</span></div><div class="phdesc">'+desc+'</div>';
+    r.querySelector('.ck').onclick=()=>{S.habsel[n]=!S.habsel[n];r.classList.toggle('on',S.habsel[n]);save();};c.appendChild(r);});}
+function renderRoles(){const c=$('paplist');c.innerHTML='';ROLE_ORDER.forEach(id=>{const R=ROLES[id],Hb=HAB[id];
+  const d=document.createElement('div');d.className='prole';d.dataset.r=id;d.style.setProperty('--rc',R.cor||'#5aa0d6');
+  d.innerHTML=(R.sym?'<img src="'+R.sym+'" alt="">':'<div class="nos">sem<br>símbolo</div>')+'<div class="pbody"><div class="pn" style="color:'+(R.cor||'#f1ead7')+'">'+R.nome+'</div><div class="pa">'+R.attr+'</div><div class="pd">'+R.arq+'</div><div class="pm">Limite: '+(R.lim==null?'?':R.lim)+' + Carne/Det · '+R.hab+'</div></div>';
+  d.onclick=()=>{$('papel').value=id;S.papel=id;save();calc();};c.appendChild(d);
+  if(Hb){const det=document.createElement('details');det.className='pdet';
+    let b='<div class="pk"><b>Especializados</b> — escolha 3 entre: <span class="spec">'+Hb.esp.join(', ')+'</span> (+ ½ Mente da lista toda).</div>';
+    b+='<div class="pk"><b>Inicial · '+Hb.ini[0]+':</b> '+Hb.ini[1]+'</div>';
+    if(Hb.nota)b+='<div class="pk">'+Hb.nota+'</div>';
+    b+='<div class="pk"><b>Habilidades Únicas:</b></div>'+Hb.un.map(u=>'<div class="phab"><b>'+u[0]+'</b> — '+u[1]+'</div>').join('');
+    det.innerHTML='<summary>▾ Habilidades & Conhecimentos</summary><div class="pdetbody">'+b+'</div>';c.appendChild(det);}});}
+renderRoles();
+$('motivref').innerHTML=MOTIV.map(m=>'<div class="mref"><b>'+m[0]+':</b> '+m[1]+'</div>').join('');
+rHab();buildHabPicker();rInv();renderCatalog();renderAcoes();renderMaz();calc();
+$('a_coragem').addEventListener('input',()=>{const v=parseInt($('a_coragem').value);S.corOv=isNaN(v)?null:v;save();});
+$('a_velocidade').addEventListener('input',()=>{const v=parseInt($('a_velocidade').value);S.velOv=isNaN(v)?null:v;save();});
+document.querySelectorAll('.aspre').forEach(b=>b.onclick=()=>{if(b.dataset.t==='cor'){S.corOv=null;$('a_coragem').value=DERcor;}else{S.velOv=null;$('a_velocidade').value=DERvel;}save();});
+// salvar / carregar ficha (múltiplas fichas no navegador)
+const SKEY='oblivio-fichas';
+function getSlots(){try{return JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){return{}}}
+function setSlots(o){try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}
+function flashb(b,t){const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=t;setTimeout(()=>b.textContent=o,1800)}
+function closeFicha(){$('fichamodal').classList.remove('on')}
+$('fichamodal').onclick=e=>{if(e.target.id==='fichamodal')closeFicha()};
+$('btnsaveficha').onclick=()=>{const box=$('fichabox');const cur=(S.nome||'').trim();
+  box.innerHTML='<button class="mclose">✕</button><h3 class="fmh">Salvar ficha</h3><label class="ml">Nome da ficha</label><input id="fsnome" value="'+esc(cur)+'" placeholder="nome da persona"><button class="mbig" id="fsdo">💾 Salvar no navegador</button><button class="mbig" id="fsjson">⬇ Baixar como arquivo JSON</button><div class="fmhint">Salvar no navegador: fica guardada aqui (várias fichas). Baixar JSON: gera um arquivo de backup que você pode guardar ou abrir em outro dispositivo.</div>';
+  $('fichamodal').classList.add('on');box.querySelector('.mclose').onclick=closeFicha;
+  $('fsdo').onclick=()=>{let nm=$('fsnome').value.trim();if(!nm)nm='Ficha '+new Date().toLocaleDateString('pt-BR');S.nome=nm;save();const sl=getSlots();sl[nm]=S;setSlots(sl);closeFicha();flashb($('btnsaveficha'),'✓ salva');};
+  $('fsjson').onclick=async()=>{let nm=$('fsnome').value.trim();if(nm){S.nome=nm;save();}const fn=((S.nome||'ficha').replace(/[^a-zA-Z0-9À-ÿ _-]/g,'').trim()||'ficha')+'.oblivio.json';const data=JSON.stringify(S,null,2);let dl=null;try{dl=(window.claude&&claude.use)?await claude.use('downloads'):null;}catch(e){}if(dl){try{await dl.save({filename:fn,data});flashb($('fsjson'),'✓ baixada');}catch(e){}}else{const b=new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();}};
+  setTimeout(()=>{try{$('fsnome').focus()}catch(e){}},60);};
+$('btnloadficha').onclick=()=>{const box=$('fichabox');const sl=getSlots();const names=Object.keys(sl);
+  const rows=names.length?names.map(n=>'<div class="frow"><button class="fload" data-n="'+esc(n)+'">'+esc(n)+'</button><button class="fdel" data-n="'+esc(n)+'" title="excluir">✕</button></div>').join(''):'<div class="fmhint">Nenhuma ficha salva ainda. Use “Salvar ficha”.</div>';
+  box.innerHTML='<button class="mclose">✕</button><h3 class="fmh">Carregar ficha</h3>'+rows+'<button class="mbig" id="flimport">⬆ Importar arquivo JSON</button><input type="file" id="fljsonfile" accept=".json,application/json" style="display:none"><div class="fmhint">Carregue uma ficha salva no navegador, ou importe um arquivo .json de backup.</div>';
+  $('fichamodal').classList.add('on');box.querySelector('.mclose').onclick=closeFicha;
+  box.querySelectorAll('.fload').forEach(b=>b.onclick=()=>{const n=b.dataset.n;const s2=getSlots();if(s2[n]){localStorage.setItem(KEY,JSON.stringify(s2[n]));location.reload();}});
+  box.querySelectorAll('.fdel').forEach(b=>b.onclick=()=>{const n=b.dataset.n;const s2=getSlots();delete s2[n];setSlots(s2);$('btnloadficha').onclick();});
+  $('flimport').onclick=()=>$('fljsonfile').click();
+  $('fljsonfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);localStorage.setItem(KEY,JSON.stringify(d));location.reload();}catch(err){flashb($('flimport'),'arquivo inválido');}};r.readAsText(f);};};
+let _novo=false;$('btnnew').onclick=()=>{const b=$('btnnew');if(!_novo){_novo=true;b.textContent='Confirmar?';setTimeout(()=>{_novo=false;b.textContent='✦ Nova'},3500)}else{localStorage.removeItem(KEY);location.reload()}};
+const TKEY='oblivio-tema';
+const THEMES=[['Clássicos',[['','Carniça','img','ic_carnica.png'],['industrial','Dunwich','img','ic_industrial.png'],['medieval','Medieval','img','ic_medieval.png'],['pirata','Pirata','img','ic_pirata.png'],['vortice','Vórtice','img','ic_vortice.png'],['arkham','Farol de Arkham','img','ic_arkham.png'],['higan','Higan','img','ic_higan.png'],['sakura','Sakura','img','ic_sakura.png'],['estrada','Estrada','img','ic_estrada.png'],['grimorio','Grimório','img','ic_grimorio.png'],['diario','Diário','img','ic_diario.png'],['dossie','Dossiê','img','ic_dossie.png']]],
+['Elemento',[['hemogeia','Hemogeia','img','sym_hemogeia.png'],['talasso','Talasso','img','sym_talasso.png'],['entropia','Entropia','img','sym_entropia.png'],['abscondito','Abscôndito','img','sym_abscondito.png'],['cataclise','Catáclise','img','sym_cataclise.png'],['vetor','Vetor','img','sym_vetor.png'],['parallax','Parallax','img','sym_parallax.png']]]];
+function thIco(k,v){return k==='img'?'<img src="'+v+'" alt="">':'<span class="sw" style="background:'+v+'"></span>';}
+function applyTheme(v){if(v)document.body.dataset.theme=v;else document.body.removeAttribute('data-theme');localStorage.setItem(TKEY,v);}
+(function(){const cur=localStorage.getItem(TKEY)||'';applyTheme(cur);const menu=$('thememenu');let h='';
+THEMES.forEach(([g,arr])=>{h+='<div class="thgrp">'+g+'</div>';arr.forEach(([v,lab,k,val])=>{h+='<button class="throw" data-v="'+v+'">'+thIco(k,val)+'<span>'+lab+'</span></button>';});});
+h+='<div class="thgrp">Personalizar</div><div class="thcustom"><label>Cor de destaque<input type="color" id="accpick"></label><button class="accreset" id="accreset">↺ limpar cor</button></div>';
+menu.innerHTML=h;
+const AKEY='oblivio-acc';
+function applyAcc(c){['--acc','--moth','--role'].forEach(k=>{if(c)document.body.style.setProperty(k,c);else document.body.style.removeProperty(k);});localStorage.setItem(AKEY,c||'');}
+const savedAcc=localStorage.getItem(AKEY)||'';if(savedAcc)applyAcc(savedAcc);
+{const ap=$('accpick');if(ap){ap.value=savedAcc||'#d4281c';ap.oninput=()=>applyAcc(ap.value);}const ar=$('accreset');if(ar)ar.onclick=()=>applyAcc('');}
+function setBtn(v){let f=null;THEMES.forEach(([g,arr])=>arr.forEach(r=>{if(r[0]===v)f=r;}));if(!f)f=['','Carniça','img','ic_carnica.png'];$('themelab').textContent=f[1].replace(/^[^\w]+ /,'');const tb=$('themebico');if(tb){if(f[2]==='img')tb.src=f[3];tb.style.display=f[2]==='img'?'':'none';}const cr=$('themecrest');if(cr){if(f[2]==='img'&&f[3].indexOf('sym_')===0){cr.src=f[3];cr.style.display='';}else{cr.style.display='none';}}
+const em=$('themeemblem');if(em){if(f[2]==='img'){em.src=f[3];em.style.display='';}else{em.style.display='none';}}}
+setBtn(cur);
+$('themebtn').onclick=e=>{e.stopPropagation();menu.style.display=menu.style.display==='none'?'block':'none';};
+menu.querySelectorAll('.throw').forEach(b=>b.onclick=()=>{const v=b.dataset.v;applyTheme(v);setBtn(v);menu.style.display='none';});
+document.addEventListener('click',e=>{const p=$('themepick');if(p&&!p.contains(e.target))menu.style.display='none';});})();
+/* ===== faixas tipográficas ===== */
+try{document.querySelectorAll('.ticker').forEach(function(t){var parts=(t.dataset.txt||'').split('|').filter(Boolean);var cls=['g','s','c'];var seg='';parts.forEach(function(p,i){seg+='<span class="'+cls[i%3]+'">'+p+'</span><i>•</i>';});if(seg)t.innerHTML='<div class="trk">'+seg+seg+seg+seg+'</div>';});}catch(e){}
+/* ===== capitular do Nome + iniciais do selo ===== */
+function updNameCap(){try{var v=(($('nome')&&$('nome').value)||'').trim();var nc=$('namecap');if(nc)nc.textContent=v?v.charAt(0).toUpperCase():'';var si=$('sealini');if(si){var ps=v.split(/\s+/).filter(Boolean);si.textContent=ps.length?(ps[0].charAt(0)+(ps[1]?ps[1].charAt(0):'')).toUpperCase():'OB';}}catch(e){}}
+if($('nome'))$('nome').addEventListener('input',updNameCap);
+/* ===== X de morte no retrato (limite de estresse ou membro perdido) ===== */
+function deathCheck(){try{var dead=false;['bdir','besq','pdir','pesq'].forEach(function(k){if(((S.estresse[k]&&S.estresse[k].stage)||0)>=MAXST[k])dead=true;});['torso','bdir','besq','pdir','pesq'].forEach(function(k){var e=S.estresse&&S.estresse[k];if(e&&(e.m||0)>0&&(e.c||0)>=e.m)dead=true;});var p=$('portrait');if(p)p.classList.toggle('dead',dead);}catch(e){}}
+(function(){var _r=render;render=function(k){_r(k);deathCheck();};var _u=updDistr;updDistr=function(){_u();deathCheck();};})();
+updNameCap();deathCheck();
+</script>
+</body>
+</html>
