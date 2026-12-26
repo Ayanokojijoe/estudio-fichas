@@ -1,1 +1,14 @@
-{"name": "Ficha de Sacramento", "short_name": "Sacramento", "lang": "pt-BR", "start_url": "./", "display": "standalone", "background_color": "#3a0b0a", "theme_color": "#0b0a09", "icons": [{"src": "icone-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icone-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "name": "Eclipse · Ficha Pathfinder 2E",
+  "short_name": "Eclipse",
+  "description": "Gerenciador de personagens de Pathfinder 2E",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e1218",
+  "theme_color": "#0e1218",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
